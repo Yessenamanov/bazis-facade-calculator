@@ -1,0 +1,1605 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3f5f6">
+<title>Замер фасада — BAZIS</title>
+<style>
+:root{--bg:#f5f7fa;--paper:#fff;--text:#1d2939;--muted:#65758a;--line:#e0e6ee;--blue:#175fbd;--blue-dark:#104c99;--tint:#ecf4ff;--red:#ae3333;--red-bg:#fff1ef;--amber:#885d08;--amber-bg:#fff8e7;--green:#186b50;--green-bg:#ebf7f0;--shadow:0 5px 22px rgba(29,41,57,.045)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.4;font-size:14px;font-variant-numeric:tabular-nums}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:var(--blue)}.app{max-width:1320px;margin:0 auto;padding:24px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:21px;flex-wrap:wrap}.brand{display:flex;gap:12px;align-items:center}.brand-mark{display:grid;place-items:center;color:#fff;background:var(--blue);width:43px;height:43px;border-radius:13px;box-shadow:0 5px 12px #175fbd25}.brand-mark svg{width:25px;height:25px}.brand h1{font-size:24px;line-height:1.15;margin:0 0 4px;font-weight:760;letter-spacing:-.65px}.sub{color:var(--muted);font-size:12px}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.button{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-weight:650;color:var(--text);display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;white-space:nowrap}.button:hover{border-color:#9fb8d8;background:#fafdff}.button:focus-visible,.chip:focus-visible{outline:3px solid #8dbaff;outline-offset:2px}.button.primary{color:#fff;border-color:var(--blue);background:var(--blue)}.button.primary:hover{background:var(--blue-dark)}.button.soft{background:var(--tint);border-color:#cfe2fc;color:var(--blue-dark)}.button.small{font-size:12px;padding:7px 11px;min-height:34px}.button.icon{padding:8px 9px;min-width:35px}.button.warn:hover{border-color:#e6aaaa;color:var(--red)}.top-controls{display:flex;gap:8px;flex-wrap:wrap}.layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:18px;align-items:start}.content{display:flex;flex-direction:column;gap:16px;min-width:0}.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:19px 20px}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.head-label{display:flex;align-items:center;gap:10px;min-width:0}.number{background:#e9f2ff;border:1px solid #dae9fc;color:var(--blue);width:28px;height:28px;display:grid;place-items:center;border-radius:9px;font-weight:760;flex-shrink:0}.card h2,.card h3{font-size:17px;line-height:1.25;margin:0;letter-spacing:-.2px}.card h3{font-size:15px}.description{color:var(--muted);font-size:12px;margin:0 0 12px}.rows{display:flex;flex-direction:column;gap:10px}.wall-row,.opening-row,.simple-row{background:#fafbfd;border:1px solid #e6ebf2;border-radius:12px;padding:13px}.wall-row{display:grid;grid-template-columns:minmax(120px,1.25fr) minmax(92px,.8fr) minmax(92px,.8fr) 94px 34px;gap:10px;align-items:end}.opening-row{display:grid;grid-template-columns:95px minmax(110px,1.4fr) minmax(92px,1fr) minmax(92px,1fr) 42px;gap:10px;align-items:end}.optional-coords{grid-column:1/-1;padding-top:5px}.simple-row{display:grid;grid-template-columns:minmax(110px,1fr) minmax(100px,1fr) minmax(100px,1fr) 85px 34px;align-items:end;gap:9px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label,.field .field-label{display:block;font-size:11px;font-weight:650;color:#506076;white-space:normal}.field input,.field select,.field textarea{width:100%;color:var(--text);border:1px solid #cfd8e4;background:#fff;border-radius:8px;min-height:39px;padding:8px 10px;outline:none;min-width:0}.field textarea{min-height:66px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#3c86dc;box-shadow:0 0 0 3px #3c86dc1a}.field input.invalid,.field select.invalid{border-color:#c85050;background:#fffafa}.field input::placeholder,.field textarea::placeholder{color:#a0aabb}.input-line{display:grid;grid-template-columns:1fr 1fr;gap:11px}.row-result{font-size:12px;font-weight:750;min-height:37px;display:flex;align-items:center;justify-content:center;white-space:nowrap;color:var(--blue-dark);background:#eaf2ff;border-radius:8px;padding:7px}.row-result.empty{background:#eff2f5;color:var(--muted)}.iconbtn{height:35px;width:34px;align-self:end;display:grid;place-items:center;padding:0;color:#68768a;background:transparent;border:1px solid transparent;border-radius:8px}.iconbtn:hover{color:var(--red);background:#fff0f0;border-color:#f1c8c8}.hint{color:var(--muted);font-size:12px;margin-top:11px}.note{font-size:12px;padding:11px 13px;border-radius:9px;background:#f1f6fc;color:#4d6078}.warning{font-size:12px;color:#7b530b;background:var(--amber-bg);border:1px solid #f0dfb0;padding:10px 11px;border-radius:9px}.error{font-size:12px;color:#983337;background:var(--red-bg);border:1px solid #f3caca;padding:10px 11px;border-radius:9px}.button-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.fold{border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden}.fold summary{cursor:pointer;padding:14px 16px;font-weight:750;list-style:none;display:flex;gap:10px;align-items:center;justify-content:space-between}.fold summary::-webkit-details-marker{display:none}.fold summary::after{content:'⌄';font-size:19px;font-weight:400;color:var(--muted)}.fold[open] summary{border-bottom:1px solid var(--line)}.fold[open] summary::after{transform:rotate(180deg)}.fold-inner{padding:15px}.fold-description{font-size:12px;color:var(--muted);font-weight:400}.pill{display:inline-flex;border-radius:99px;font-size:11px;padding:3px 8px;background:#e9f2ff;color:var(--blue-dark);font-weight:750}.pill.weak{background:#f0f2f5;color:#65758a}.checkline{display:flex;align-items:center;gap:9px;font-weight:650;cursor:pointer}.checkline input{accent-color:var(--blue);width:17px;height:17px}.material-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid #d0d9e7;background:#fff;padding:8px 13px;border-radius:9px;font-size:13px;font-weight:750;color:#3d4f67}.chip.active{color:var(--blue-dark);background:var(--tint);border-color:#89b8ed}.divider{height:1px;background:var(--line);margin:16px 0}.section-sub{display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:750;font-size:13px;margin:0 0 11px}.aside{position:sticky;top:16px}.totals-card{padding:0;overflow:hidden}.totals-head{padding:18px 18px 14px;border-bottom:1px solid var(--line)}.totals-head h2{font-size:19px}.totals-body{padding:17px 18px 19px}.big-area{padding:15px;border:1px solid #ccdfd7;border-radius:11px;background:var(--green-bg);margin-bottom:13px}.big-area .label{font-size:12px;color:#466c5e;font-weight:700}.big-area .value{font-size:32px;line-height:1.25;font-weight:800;letter-spacing:-1.1px;color:#175c44}.big-area .placeholder{font-size:17px;line-height:1.7;color:var(--muted);font-weight:650}.stat-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid #edf0f4}.stat-line:last-child{border-bottom:0}.stat-line .label{color:#65758a;font-size:12px}.stat-line .value{font-size:14px;font-weight:750;text-align:right}.result-heading{font-size:13px;font-weight:800;margin:17px 0 5px}.main-number{font-size:23px;font-weight:800;color:#1459af;letter-spacing:-.5px}.fine{color:var(--muted);font-size:11px;line-height:1.5}.mini-badge{border-radius:6px;background:#edf3fb;color:#55708d;padding:3px 6px;font-size:10px;font-weight:700}.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.issues{display:flex;flex-direction:column;gap:7px;margin-top:12px}.issues .error,.issues .warning{font-size:11px}.footer{font-size:12px;color:#697b91;padding:0 5px 0}.muted{color:var(--muted)}.empty-state{border:1px dashed #d4dfea;border-radius:11px;padding:15px;color:var(--muted);font-size:12px;text-align:center;background:#fcfdff}.callout{border:1px solid #e7ebf1;background:#fbfcfe;border-radius:11px;padding:12px 13px}.pair{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:5px 0}.pair strong{white-space:nowrap}.pair span{color:var(--muted)}.details-table{width:100%;border-collapse:collapse;font-size:12px}.details-table td{padding:7px 0;border-bottom:1px solid #ecf0f4}.details-table td:last-child{text-align:right;font-weight:750}.details-table tr:last-child td{border:0}#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,16px);background:#243952;color:#fff;padding:11px 16px;border-radius:10px;box-shadow:0 7px 25px #1d293940;font-weight:600;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}#toast.show{opacity:1;transform:translate(-50%,0)}#printSheet{display:none} .schema{border:1px solid #e2e8f0;background:#fbfcff;border-radius:10px;padding:10px;margin-top:9px}.schema svg{display:block;width:100%;height:auto;max-height:250px}.header-compact{display:flex;align-items:center;gap:7px;justify-content:space-between}.mobile-jump{display:none}
+@media(max-width:1020px){.layout{grid-template-columns:minmax(0,1fr) 310px}.wall-row{grid-template-columns:minmax(110px,1fr) 95px 95px 73px 30px;gap:7px}.card{padding:16px}.opening-row{grid-template-columns:85px minmax(100px,1fr) 80px 80px 32px;gap:7px}}
+@media(max-width:830px){.layout{grid-template-columns:1fr}.aside{position:static}.totals-card{margin-top:2px}.mobile-jump{display:inline-flex}.top{align-items:flex-start}}
+@media(max-width:620px){.app{padding:15px 12px 36px}.brand h1{font-size:21px}.brand-mark{width:38px;height:38px}.card{padding:14px 12px;border-radius:13px}.card-head{gap:8px;align-items:flex-start}.card h2{font-size:16px}.actions{gap:5px}.button{min-height:36px;padding:8px 10px;font-size:12px}.wall-row{grid-template-columns:1fr 1fr 64px 30px;gap:8px;padding:10px}.wall-row .wall-name{grid-column:1/-1}.wall-row .wall-len{grid-column:1}.wall-row .wall-height{grid-column:2}.wall-row .row-result{grid-column:3}.wall-row .delete-cell{grid-column:4}.opening-row{grid-template-columns:1fr 1fr 32px;gap:8px;padding:10px}.opening-row .type-cell{grid-column:1}.opening-row .wall-cell{grid-column:2}.opening-row .del-cell{grid-column:3;grid-row:1}.opening-row .open-width{grid-column:1}.opening-row .open-height{grid-column:2}.opening-row .open-meta{grid-column:3;align-self:end}.optional-coords{grid-column:1/-1}.simple-row{grid-template-columns:1fr 1fr 34px;gap:8px;padding:10px}.simple-row .wide{grid-column:1/-1}.simple-row .slim-result{display:none}.simple-row .delete-cell{grid-column:3;grid-row:2}.material-grid{grid-template-columns:1fr 1fr;gap:9px}.material-grid .wide{grid-column:1/-1}.top-controls .button{font-size:11px}.input-line{gap:8px}}
+@media(max-width:360px){.brand h1{font-size:20px}.top-controls{gap:6px}.button.small{padding:7px 9px}.row-result{font-size:11px}.wall-row{grid-template-columns:1fr 1fr 50px 27px}.material-grid{grid-template-columns:1fr 1fr}}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:#fff;color:#111;font-family:Arial,sans-serif}.app,#toast{display:none!important}#printSheet{display:block!important;margin:0 auto;max-width:800px;font-size:11px;line-height:1.45}#printSheet h1{font-size:22px;margin:0 0 8px}#printSheet h2{font-size:14px;margin:18px 0 5px;border-bottom:1px solid #aaa;padding-bottom:4px}#printSheet .muted{color:#666}#printSheet table{border-collapse:collapse;width:100%;font-size:11px}#printSheet td,#printSheet th{border-bottom:1px solid #ddd;text-align:left;padding:6px 4px}#printSheet td:last-child,#printSheet th:last-child{text-align:right}#printSheet .print-alert{padding:8px;border:1px solid #555;margin:12px 0}#printSheet .print-break{break-inside:avoid}}
+/* BAZIS UI polish: visual-only layer, calculation rules stay unchanged. */
+:root{
+  --bg:#f3f5f6;--paper:#ffffff;--text:#192b3a;--muted:#697987;
+  --line:#dce3e9;--blue:#155eaa;--blue-dark:#10477f;--tint:#edf5fd;
+  --red:#b13b41;--red-bg:#fff2f1;--amber:#815813;--amber-bg:#fff8ea;
+  --green:#215a49;--green-bg:#edf7f3;
+  --shadow:0 3px 18px rgba(21,46,68,.035);
+  --ease-snappy:cubic-bezier(.23,1,.32,1)
+}
+html{scroll-padding-top:18px}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.5;letter-spacing:-.008em;-webkit-font-smoothing:antialiased}
+.app{max-width:1280px;margin:0 auto;padding:30px 30px 72px}
+.top{align-items:center;margin-bottom:16px;gap:20px}
+.brand{gap:14px}
+.brand-mark{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#276fad,#164c87);box-shadow:0 5px 14px rgba(21,94,170,.13)}
+.brand-mark svg{width:27px;height:27px}
+.brand h1{font-size:clamp(25px,2.7vw,32px);font-weight:760;letter-spacing:-1px;line-height:1.15;margin:0 0 5px}
+.sub{font-size:13px;line-height:1.45}
+.top-controls{justify-content:flex-end;gap:8px}
+.button{min-height:42px;border-radius:11px;padding:10px 14px;font-size:13px;font-weight:650;line-height:1.25;transition:background-color .14s ease,border-color .14s ease,color .14s ease,transform .13s var(--ease-snappy);-webkit-tap-highlight-color:transparent}
+.button.small{font-size:13px;min-height:38px;padding:8px 12px}
+.button.primary{background:var(--blue);border-color:var(--blue)}
+.button.soft{background:#edf5ff;border-color:#d6e6fa;color:var(--blue-dark)}
+.button.icon{min-height:40px;min-width:40px}
+.button:focus-visible,.chip:focus-visible,.iconbtn:focus-visible,.step-nav a:focus-visible,.mobile-total a:focus-visible{outline:3px solid #77aeeb;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){
+ .button:hover{border-color:#9bb9d6;background:#f8fbff}
+ .button.primary:hover{background:var(--blue-dark);color:white}
+ .button.soft:hover{background:#e1eeff}
+ .step-nav a:hover{background:#f1f6fd;color:var(--blue-dark)}
+ .chip:hover{border-color:#87abd0;background:#f7fbff}
+}
+.button:active{transform:scale(.985)}
+.step-nav{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px 0 17px;margin-bottom:7px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.step-nav::-webkit-scrollbar{display:none}
+.step-nav a{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;text-decoration:none;border-radius:9px;padding:8px 12px;color:#536577;font-size:12.5px;font-weight:650;white-space:nowrap;min-height:38px;transition:background-color .14s ease,color .14s ease}
+.step-nav a .step-index{display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#eaf0f5;color:#536a82;font-size:11px;font-weight:800}
+.step-nav a[href="#results"]{margin-left:auto;background:#e7f1fc;color:var(--blue-dark)}
+.step-nav a[href="#results"] .step-index{background:#cfe4fa;color:var(--blue-dark)}
+.layout{grid-template-columns:minmax(0,1.618fr) minmax(330px,1fr);gap:22px}
+.content{gap:18px}
+.card{border:1px solid var(--line);border-radius:16px;padding:23px 24px;box-shadow:var(--shadow)}
+.card-head{margin-bottom:15px;align-items:center}
+.head-label{gap:12px}
+.card h2{font-size:19px;font-weight:750;letter-spacing:-.4px;line-height:1.25}
+.card h3{font-size:16px}
+.number{width:30px;height:30px;border-radius:9px;border:none;background:#eaf2fb;color:#165eaa;font-size:12px;font-weight:800}
+.description{font-size:13px;line-height:1.5;margin:0 0 16px;color:#667887}
+.rows{gap:9px}
+.wall-row,.opening-row,.simple-row{background:#f8fafc;border:1px solid #e4eaf0;border-radius:12px;padding:15px}
+.wall-row{grid-template-columns:minmax(120px,1.2fr) minmax(92px,.7fr) minmax(92px,.7fr) 90px 36px;gap:10px}
+.opening-row{grid-template-columns:94px minmax(115px,1.2fr) minmax(86px,.75fr) minmax(86px,.75fr) 36px;gap:10px}
+.simple-row{gap:10px}
+.field{gap:6px}
+.field label,.field .field-label{font-size:12.5px;line-height:1.3;color:#536577;font-weight:650;letter-spacing:0}
+.field input,.field select,.field textarea{height:auto;min-height:44px;padding:10px 12px;border-radius:10px;border-color:#ced9e3;background:#fff;font-size:15px;line-height:1.35;font-weight:510;box-shadow:0 1px 1px rgba(13,41,64,.025);transition:border-color .14s ease,box-shadow .14s ease}
+.field textarea{min-height:102px;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#2d79c7;box-shadow:0 0 0 3px rgba(38,123,202,.14)}
+.field input::placeholder,.field textarea::placeholder{color:#9ba9b6;font-weight:400}
+.field input.invalid,.field select.invalid{border-color:#cb5b5d;background:#fffafb}
+.field label:has(input),.field label:has(select){cursor:text}
+.row-result{min-height:44px;background:#e9f3fc;color:#15538d;border-radius:10px;font-size:12px;font-weight:760;letter-spacing:-.02em}
+.row-result.empty{background:#edf1f4;color:#8a99a8}
+.iconbtn{height:40px;width:36px;align-self:end;border-radius:10px;color:#73869a}
+.hint,.fine{color:#71808e;line-height:1.55}
+.hint{font-size:12.5px;margin-top:12px}
+.note{font-size:12.5px;line-height:1.5;border:1px solid #e0ebf5;border-radius:10px;background:#f3f8fe;color:#4f6680;padding:11px 13px}
+.warning,.error{font-size:12.5px;line-height:1.5;border-radius:10px;padding:11px 12px}
+.button-bar{margin-top:14px}
+.fold{border-radius:15px;box-shadow:var(--shadow)}
+.fold summary{padding:18px 22px;min-height:60px;font-size:14px;font-weight:700}
+.fold-inner{padding:18px}
+.fold-description{font-size:12px}
+.pill,.mini-badge{border-radius:8px;padding:5px 9px;font-size:11px;font-weight:700;white-space:nowrap}
+.pill{background:#e9f2fb;color:#235986}
+.pill.weak{background:#f0f3f6;color:#68798a}
+.mini-badge{background:#ecf5ef;color:#3d7658}
+.checkline{font-size:14px;gap:10px}
+.checkline input{width:19px;height:19px}
+.section-sub{font-size:14px;letter-spacing:-.01em;margin-bottom:12px}
+.chips{gap:7px}
+.chip{min-height:42px;font-size:13px;font-weight:700;border-radius:10px;padding:9px 15px;transition:background-color .14s ease,border-color .14s ease,color .14s ease,transform .13s var(--ease-snappy)}
+.chip.active{background:#e8f2fc;color:var(--blue-dark);border-color:#8db6df;box-shadow:inset 0 0 0 1px rgba(31,107,186,.05)}
+.chip:active{transform:scale(.985)}
+.divider{margin:22px 0}
+.aside{top:18px}
+.totals-card{padding:0;overflow:hidden}
+.totals-head{padding:20px 21px 17px;background:#fbfcfe}
+.totals-head h2{font-size:20px;letter-spacing:-.45px}
+.totals-body{padding:20px 21px 22px}
+.big-area{padding:18px 17px;margin-bottom:14px;border:1px solid #d2e6f9;background:#edf6ff;border-radius:12px}
+.big-area .label{font-size:12px;color:#3f678a;font-weight:700}
+.big-area .value{font-size:clamp(30px,3.1vw,38px);line-height:1.2;color:#124d82;font-weight:800;letter-spacing:-1.3px;margin-top:3px}
+.big-area .placeholder{font-size:17px;color:#617a92;line-height:1.5}
+.stat-line{padding:10px 0;border-color:#ebeff3}
+.stat-line .label{font-size:12.5px;line-height:1.45;color:#687b8c}
+.stat-line .value{font-size:14px;color:#1d3548;font-weight:750}
+.result-heading{font-size:13.5px;font-weight:800;margin:22px 0 8px;border-top:1px solid #e6edf2;padding-top:18px}
+.main-number{font-size:29px;color:var(--blue-dark);letter-spacing:-.6px}
+.result-actions{gap:8px;margin-top:20px}
+.fine{font-size:11.5px}
+.empty-state{font-size:12.5px;border-color:#dce5ee;color:#748492;border-radius:11px;padding:16px;background:#fbfcfd}
+.schema{border-radius:12px;background:#f8fafc;border-color:#e4eaf0}
+.footer{padding:2px 6px 4px;font-size:12px;line-height:1.55}
+.mobile-total{display:none}
+@media(max-width:1080px){.layout{grid-template-columns:minmax(0,1fr) 335px;gap:16px}.card{padding:20px}.wall-row{grid-template-columns:minmax(110px,1fr) 80px 80px 72px 34px;gap:7px}.opening-row{grid-template-columns:88px minmax(105px,1fr) 74px 74px 32px;gap:7px}}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}.aside{position:static}.totals-card{margin-top:0}.step-nav a[href="#results"]{margin-left:0}.mobile-total{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:8;align-items:center;justify-content:space-between;gap:16px;padding:11px max(16px,env(safe-area-inset-left)) calc(11px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right));background:rgba(255,255,255,.97);border-top:1px solid #d8e1e8;box-shadow:0 -5px 24px rgba(15,47,73,.085);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.mobile-total .mobile-result-label{font-size:11px;color:#637788;font-weight:650}.mobile-total .mobile-result-value{display:block;font-size:23px;font-weight:800;color:#17598f;line-height:1.2;letter-spacing:-.7px}.mobile-total a{display:inline-flex;align-items:center;gap:7px;color:white;background:#155eaa;border-radius:11px;text-decoration:none;padding:11px 15px;font-size:13px;font-weight:750;white-space:nowrap;min-height:42px}.mobile-total.is-invalid .mobile-result-label{color:#a74c4e}.app{padding-bottom:125px}}
+@media(max-width:620px){.app{padding:17px 13px 124px}.top{align-items:flex-start;gap:15px;margin-bottom:9px}.brand{gap:10px}.brand-mark{width:42px;height:42px;border-radius:12px}.brand-mark svg{width:23px;height:23px}.brand h1{font-size:24px;letter-spacing:-.7px}.brand .sub{font-size:12px}.top-controls{justify-content:flex-start;width:100%;gap:7px}.top-controls .button{font-size:12px;min-height:39px;padding:8px 10px}.step-nav{margin:0 -13px 16px;padding:5px 13px 13px;gap:3px}.step-nav a{padding:7px 10px;font-size:12px}.step-nav a .step-index{width:21px;height:21px}.content{gap:14px}.card{padding:17px 15px;border-radius:14px}.card-head{gap:7px;margin-bottom:14px}.card h2{font-size:18px}.number{width:28px;height:28px}.description{font-size:12.5px}.wall-row,.opening-row,.simple-row{padding:12px;gap:9px}.wall-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(70px,auto) 34px}.wall-row .wall-name{grid-column:1/-1}.wall-row .wall-len{grid-column:1}.wall-row .wall-height{grid-column:2}.wall-row .row-result{grid-column:3}.wall-row .delete-cell{grid-column:4}.opening-row{grid-template-columns:1fr 1fr 36px}.opening-row .type-cell{grid-column:1}.opening-row .wall-cell{grid-column:2}.opening-row .del-cell{grid-column:3;grid-row:1}.opening-row .open-width{grid-column:1}.opening-row .open-height{grid-column:2}.opening-row .open-meta{grid-column:3;align-self:end}.optional-coords{grid-column:1/-1}.simple-row{grid-template-columns:1fr 1fr 34px}.simple-row .wide{grid-column:1/-1}.simple-row .slim-result{display:none}.simple-row .delete-cell{grid-column:3;grid-row:2}.field input,.field select,.field textarea{font-size:16px;min-height:45px;padding:10px 11px}.field label{font-size:12px}.row-result{font-size:11.5px;min-height:45px}.material-grid{gap:10px}.material-grid .wide{grid-column:1/-1}.fold summary{padding:17px 15px}.totals-head{padding:18px 16px}.totals-body{padding:18px 16px}.big-area .value{font-size:35px}.mobile-total .mobile-result-value{font-size:22px}}
+@media(max-width:380px){.top-controls .button{font-size:11px;padding:7px 9px}.wall-row{grid-template-columns:1fr 1fr 70px 30px;gap:6px}.row-result{font-size:10.5px;padding:6px 3px}.material-grid{gap:8px}}
+@media(hover:none){.button:hover{background:var(--paper)}.button.primary:hover{background:var(--blue)}.button.soft:hover{background:var(--tint)}}
+@media(prefers-reduced-motion:reduce){.button,.chip,.step-nav a{transition:none!important}}
+@media print{.mobile-total,.step-nav{display:none!important}.app{display:none!important}body{background:#fff}#printSheet{display:block!important}}
+
+
+/* Проверка комплектации и компактные настройки */
+#extra .section-sub>span{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#hardwareDetails summary{padding:15px 16px;min-height:50px}
+#hardwareDetails .fold-inner{padding:15px 16px}
+@media(max-width:620px){#extra .section-sub>span .button{padding:7px 9px;font-size:11px}}
+/* Дополнительные поля монтажной схемы */
+.optional-trim select{max-width:100%}
+@media(min-width:621px){.optional-trim{max-width:460px}}
+/* Независимая прокрутка результата на широких экранах. */
+@media(min-width:861px){
+ .aside{position:sticky;top:14px;height:calc(100vh - 28px);height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;align-self:start}
+ .totals-card{overflow:visible}
+ .aside::-webkit-scrollbar{width:9px}
+ .aside::-webkit-scrollbar-thumb{background:#c8d6e4;border-radius:9px;border:2px solid #f3f5f6}
+}
+@media(max-width:860px){.aside{height:auto;max-height:none;overflow:visible}}
+.cut-check{margin:9px 0;padding:11px 12px;border-radius:10px;background:#f5f8fc;border:1px solid #e3eaf2}
+.cut-check.good{background:#eef8f3;border-color:#c5e3d5}
+.cut-check.bad{background:#fff7e9;border-color:#ecd6ac}
+.cut-check h4{font-size:13px;margin:0 0 6px}
+.cut-table-wrap{overflow-x:auto;max-width:100%;margin-top:9px}
+.cut-table{border-collapse:collapse;width:100%;font-size:12px;line-height:1.5}
+.cut-table td,.cut-table th{border-bottom:1px solid #e7edf4;padding:7px 6px;text-align:left;vertical-align:top}
+.cut-table th{color:#536c80;font-size:11px}
+.cut-table td:last-child,.cut-table th:last-child{text-align:right}
+.cut-table td.wrap{text-align:left;overflow-wrap:anywhere}
+.cut-table tr:last-child td{border:0}
+.cut-group{font-weight:750;background:#f4f7fa}
+#cutSettings summary{padding:12px 14px;min-height:46px}
+#cutSettings .fold-inner{padding:15px}
+#cutDetailed summary{cursor:pointer;font-size:12px;color:#1b588e;font-weight:700}
+
+.cut-order{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:9px}
+.cut-order strong{font-weight:780;color:#174b39}
+.cut-order .main-number{margin:0;white-space:nowrap}
+.cut-note{font-size:12px;color:#526b61;margin-top:8px}
+.cut-check .stat-line{border-bottom-color:#d9e8df}
+.cut-check .button-bar{margin-top:11px}
+#mount{margin-top:24px;scroll-margin-top:14px;min-width:0}
+#mountBody{min-width:0}
+.mount-top{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px 18px}
+.mount-top p{margin:0}
+.mount-actions,.mount-legend,.mount-nav,.mount-jump,.mount-tabs,.mount-selects{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.mount-status{max-width:66ch;color:#455e72}
+.mount-counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:12px 16px;margin:18px 0;padding:14px 0;border-block:1px solid var(--line)}
+.mount-counts div{min-width:0}
+.mount-counts dt{color:#435b6f;font-size:12px}
+.mount-counts dd{margin:0;font-size:23px;font-weight:760;line-height:1.3}
+.mount-counts .mount-total dd{color:#155483}
+.mount-counts .mount-reserve dd{color:#514b3d}
+.mount-tabs{margin:0 0 16px}
+.mount-tabs [aria-pressed="true"]{color:#fff;background:#155483;border-color:#155483}
+.mount-nav,.mount-selects{justify-content:space-between;margin:0 0 13px;gap:10px 14px}
+.mount-jump label{color:#435b6f;font-size:13px;font-weight:700}
+.mount-jump input{width:74px;min-height:40px}
+.mount-selects{justify-content:flex-start;align-items:flex-end}
+.mount-selects .field:first-child{min-width:180px;max-width:100%}
+.mount-selects select{min-height:42px}
+.mount-nav .button:disabled{opacity:.54;cursor:default}
+.mount-count{color:#455e72;font-size:13px}
+.mount-card{padding:16px;border:1px solid #cfdfeb;border-radius:12px;background:#f7fafd}
+.mount-card h3,#mountWork h3{margin:0 0 8px;font-size:20px;line-height:1.25}
+.mount-card p{margin:8px 0 0}
+.mount-legend{font-size:12px;color:#435b6f;margin:0 0 9px}
+.mount-legend span{display:inline-flex;align-items:center;gap:5px}
+.mount-swatch{width:13px;height:13px;flex:none;border-radius:3px;border:1px solid #7797ad;background:#cee2f1}
+.mount-swatch.gap{background:#fff;border:1px dashed #547085}
+.mount-swatch.seam{width:2px;margin:0 6px;background:#265c74;border:0}
+.mount-swatch.leftover{background:#e8dfc7;border-color:#9b8458}
+.mount-swatch.kerf{background:#704b45;border-color:#704b45}
+.mount-strip{display:block;width:100%;height:30px;margin-top:12px;border:1px solid #7797ad;border-radius:5px;background:#fff}
+.mount-strip .part,.mount-drawing .part{fill:#cee2f1}
+.mount-strip .part:nth-of-type(4n+3){fill:#a9c9df}
+.mount-strip .leftover{fill:#e8dfc7}
+.mount-strip .kerf{fill:#704b45}
+.mount-list{margin:12px 0 0;padding-left:25px}
+.mount-list li{padding:7px 0;border-bottom:1px solid #e1eaf1}
+.mount-list li:last-child{border:0}
+.mount-length{font-size:17px;font-weight:760;color:#153c56}
+.mount-meta{display:block;color:#435b6f;font-size:12px}
+.mount-foot{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;color:#38536a}
+.mount-scroll{overflow-x:auto;margin:8px 0 12px;overscroll-behavior-x:contain;border:1px solid #cfdfeb;border-radius:8px;background:#f7fafd}
+.mount-drawing{display:block;max-width:none}
+.mount-drawing text{fill:#183f58;font-size:12px}
+.mount-drawing .part{stroke:#64849c;stroke-width:1}
+.mount-drawing .opening{fill:#fff;stroke:#547085;stroke-dasharray:4 2}
+.mount-drawing .seam{stroke:#265c74;stroke-width:2;stroke-dasharray:4 2}
+.mount-drawing .edge{stroke:#64849c;stroke-width:1}
+.mount-drawing .leader{stroke:#7290a5;stroke-width:1;stroke-dasharray:2 2}
+.mount-drawing .caption{paint-order:stroke;stroke:#f7fafd;stroke-width:4px;stroke-linejoin:round}
+.mount-order-label{margin:0;font-size:14px;font-weight:720;color:#21465e}
+.mount-drawing a:hover text,.mount-drawing a:focus text{text-decoration:underline}
+.mount-reference{display:inline-block;min-height:31px;padding:4px 7px;border:1px solid #cadcea;border-radius:6px;background:#eef6fb;color:#174e77;font-weight:700}
+.mount-reference:hover{background:#ddeef8}
+#mount :focus-visible{outline:2px solid #24659a;outline-offset:2px}
+#mountTechnical{margin-top:16px}
+.mount-detail{display:block;color:#41586a;font-size:11px;line-height:1.4}
+@media(max-width:620px){.mount-counts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}.mount-card{padding:12px}.mount-nav .button,.mount-tabs .button{min-height:40px}.mount-selects .field:first-child{min-width:0;flex:1 1 150px}.mount-selects .field:first-child select{width:100%}}
+@media print{#printSheet .mount-stock{font-size:9.5px}#printSheet .mount-stock tr{break-inside:avoid}#printSheet .mount-stock th:last-child{min-width:64px}}
+
+.result-detail{margin:10px 0 0;border-top:1px solid var(--line);padding-top:7px}
+.result-detail summary{cursor:pointer;padding:6px 0;color:#255775;font-weight:700}
+.result-detail summary:focus-visible{outline:2px solid #24659a;outline-offset:2px}
+.result-detail .fine{margin:8px 0}
+.result-detail .result-detail{margin-top:6px}
+.totals-card .big-area{margin-bottom:10px}
+.totals-card .result-heading{margin-top:14px;padding-top:12px}
+.totals-card .result-actions{margin-top:14px}
+.cut-check.good{background:#f1f7f4}
+.opening-position{margin-top:9px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+.opening-position .field label{white-space:normal}
+@media(max-width:620px){.opening-position{grid-template-columns:repeat(2,minmax(0,1fr))}.opening-position .opening-side{grid-column:1/-1}}
+.field-note{grid-column:1/-1;margin:0;color:#982b2b;font-size:12px;line-height:1.45}
+[data-invalid-measure]{border-color:#b64444!important;background:#fff7f7!important}
+.error-link{border:0;background:transparent;color:inherit;text-decoration:underline;font:inherit;font-weight:700;padding:2px 3px;white-space:nowrap}
+.error-link:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+</style>
+</head>
+<body>
+<div id="app" class="app"></div>
+<div id="printSheet"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+(function(){
+const STORAGE_KEY='bazis-facade-measure-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=(s,limit=300)=>String(s??'').slice(0,limit);
+const p=s=>{const v=String(s??'').trim().replace(/\s/g,'').replace(',','.');if(!/^\d+(?:\.\d+)?$/.test(v))return NaN;return Number(v)};
+const good=s=>Number.isFinite(p(s))&&p(s)>0;
+function openingSide(o){
+ return o.xSide==='right'?'right':'left';
+}
+function hasOpeningOffset(o){
+ return String(o.x??'').trim()!=='';
+}
+function oppositeOpeningOffset(wallLength,width,offset){
+ if(!good(wallLength)||!good(width)||!Number.isFinite(p(offset)))return null;
+ // Decimal subtraction keeps half-millimetre positions stable across repeated switches.
+ const parts=[wallLength,width,offset].map(value=>String(value).replace(/\s/g,'').replace(',','.').split('.'));
+ const scale=Math.max(...parts.map(([,fraction])=>fraction?.length??0));
+ const [wall,opening,distance]=parts.map(([whole,fraction=''])=>BigInt(whole+fraction.padEnd(scale,'0')));
+ const opposite=wall-opening-distance;
+ if(opposite<0n)return null;
+ if(!scale)return String(opposite);
+ const digits=String(opposite).padStart(scale+1,'0');
+ const fraction=digits.slice(-scale).replace(/0+$/,'');
+ return digits.slice(0,-scale)+(fraction?'.'+fraction:'');
+}
+function openingLeft(o,wallLength){
+ if(openingSide(o)==='left')return p(o.x);
+ return p(oppositeOpeningOffset(wallLength,o.width,o.x));
+}
+function openingPositionText(o){
+ const wall=state.walls.find(w=>w.id===o.wallId);
+ const left=openingLeft(o,wall?.length);
+ const measured=openingSide(o)==='right'?'справа':'слева';
+ const xOK=Number.isFinite(left)&&left>=0&&left+p(o.width)<=p(wall?.length)+1e-8;
+ const x=hasOpeningOffset(o)?(xOK
+  ? ` · слева ${esc(openingSide(o)==='right'?oppositeOpeningOffset(wall.length,o.width,o.x).replace('.',','):o.x)} м${measured==='справа'?` (замер справа ${esc(o.x)} м)`:''}`
+  :' · проверь отступ '+measured):'';
+ return x+(o.y!==''?' · снизу '+esc(o.y)+' м':'');
+}
+const fmt=(x,d=2)=>Number.isFinite(x)?x.toLocaleString('ru-RU',{maximumFractionDigits:d}):'—';
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const blankWall=(name='Стена')=>({id:uid(),name,length:'',height:''});
+const newState=()=>({version:1,cut:{kerfMm:'4',cutMarginMm:'10',preferWhole:true,reservePct:'7',hStock:'3',crossWalls:false,seams:{},method:'h'},project:{name:'',address:'',note:''},walls:[blankWall('Передняя'),blankWall('Правая'),blankWall('Задняя'),blankWall('Левая')],openings:[],gables:[],corners:[],cornersChecked:false,socle:{enabled:false,rows:{}},material:{name:'',panelLength:'',panelHeight:'',soclePanelLength:'',soclePanelHeight:'',step:'50',verticalStock:'3',verticalKerfMm:'4',guideStock:'3',guideKerfMm:'4',extensionOn:false,extensionCm:'10',sparePerRow:false,jTopBottom:true,jStock:'3',jKerfMm:'4',externalStock:'3',cornerStyle:'paz',cornerPieceHeight:'',bracketsPerPost:'4',dowelsPerBracket:'2',screwsPerBracket:'',bracketsOnAnyHeight:false}});
+function sanitize(input){
+ if(!input||typeof input!=='object'||input.version!==1||!Array.isArray(input.walls)||input.walls.length<1||input.walls.length>80)throw Error('Файл не подходит для этого калькулятора.');
+ const s=newState();const obj=(v)=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
+ s.project={name:clean(obj(input.project).name),address:clean(obj(input.project).address),note:clean(obj(input.project).note,2000)};
+ const ids=new Set();
+ s.walls=input.walls.map((w,i)=>{w=obj(w);let id=clean(w.id)||uid();if(ids.has(id))id=uid();ids.add(id);return {id,name:clean(w.name)||`Стена ${i+1}`,length:clean(w.length),height:clean(w.height)}});
+ if(Array.isArray(input.openings))s.openings=input.openings.slice(0,300).map(o=>{o=obj(o);return {id:uid(),kind:o.kind==='Дверь'?'Дверь':'Окно',wallId:ids.has(o.wallId)?o.wallId:o.wallId===undefined?s.walls[0].id:'',width:clean(o.width),height:clean(o.height),x:clean(o.x),xSide:openingSide(o),y:clean(o.y),trim:o.trim==='3d'?'3d':'flat'}});
+ if(Array.isArray(input.gables))s.gables=input.gables.slice(0,100).map(g=>{g=obj(g);return {id:uid(),wallId:ids.has(g.wallId)?g.wallId:'',width:clean(g.width),height:clean(g.height)}});
+ if(Array.isArray(input.corners))s.corners=input.corners.slice(0,100).map(c=>{c=obj(c);return {id:uid(),kind:c.kind==='Внутренний'?'Внутренний':'Наружный',height:clean(c.height)}});s.cornersChecked=!!input.cornersChecked;
+ const soc=obj(input.socle);s.socle.enabled=!!soc.enabled;const socRows=obj(soc.rows);for(const w of s.walls){const v=obj(socRows[w.id]);s.socle.rows[w.id]={length:clean(v.length),height:clean(v.height),openingsArea:clean(v.openingsArea)}}
+ const mat=obj(input.material);for(const k of Object.keys(s.material)){if(mat[k]!==undefined)s.material[k]=typeof s.material[k]==='boolean'?!!mat[k]:clean(mat[k])}if(!['paz','pieces'].includes(s.material.cornerStyle))s.material.cornerStyle='paz';
+  // Старые JSON версии 1 остаются совместимыми: новые настройки раскроя необязательны.
+  const cut=obj(input.cut);for(const key of ['kerfMm','cutMarginMm','reservePct','hStock'])if(cut[key]!==undefined)s.cut[key]=clean(cut[key],32);
+  s.cut.crossWalls=!!cut.crossWalls;
+  if(cut.method==='pattern')s.cut.method='pattern';
+  if(cut.preferWhole!==undefined)s.cut.preferWhole=!!cut.preferWhole;
+  const seams=obj(cut.seams);for(const w of s.walls)if(Object.prototype.hasOwnProperty.call(seams,w.id))s.cut.seams[w.id]=clean(seams[w.id],256);
+  return s;
+}
+let state;
+let storageOK=true;
+try{const stored=localStorage.getItem(STORAGE_KEY);state=stored?sanitize(JSON.parse(stored)):newState()}catch(e){state=newState();storageOK=false}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));storageOK=true}catch(e){storageOK=false}const status=$('#saveStatus');if(status)status.textContent=storageOK?'Сохраняется на этом устройстве':'Сохранение недоступно. Скачайте копию.'}
+let fieldSeq=0;
+function input(k,label,value,placeholder='',extra=''){const fid='field-'+(++fieldSeq);return `<div class="field ${extra}"><label for="${fid}">${esc(label)}</label><input id="${fid}" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="${esc(value)}" placeholder="${esc(placeholder)}" data-key="${k}"></div>`}
+function textInput(k,label,value,placeholder='',extra=''){const fid='field-'+(++fieldSeq);return `<div class="field ${extra}"><label for="${fid}">${esc(label)}</label><input id="${fid}" type="text" value="${esc(value)}" placeholder="${esc(placeholder)}" data-key="${k}" autocomplete="off"></div>`}
+function select(k,label,value,opts,extra=''){const fid='field-'+(++fieldSeq);return `<div class="field ${extra}"><label for="${fid}">${esc(label)}</label><select id="${fid}" data-key="${k}">${opts.map(([v,t])=>`<option value="${esc(v)}"${v===value?' selected':''}>${esc(t)}</option>`).join('')}</select></div>`}
+const removeIcon='<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m5 4v7m4-7v7"/></svg>';
+const plusIcon='<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const wallName=id=>state.walls.find(w=>w.id===id)?.name||'Стена';
+function wallOptions(selected){return state.walls.map(w=>[w.id,w.name]).map(([v,t])=>`<option value="${esc(v)}"${v===selected?' selected':''}>${esc(t)}</option>`).join('')}
+function wallCard(w,i){return `<div class="wall-row" data-model="wall" data-id="${esc(w.id)}">
+ ${textInput('name','Название',w.name,`Стена ${i+1}`,'wall-name')}
+ ${input('length','Длина, м',w.length,'0','wall-len')}
+ ${input('height','Высота, м',w.height,'0','wall-height')}
+ <div class="row-result empty" data-wall-result="${esc(w.id)}">—</div>
+ <button class="iconbtn delete-cell" aria-label="Убрать стену" title="Убрать стену" data-action="delete-wall" data-id="${esc(w.id)}">${removeIcon}</button>
+ <p class="field-note" data-field-note hidden></p>
+ </div>`}
+function openingCard(o){return `<div class="opening-row" data-model="opening" data-id="${esc(o.id)}">
+ ${select('kind','Проём',o.kind,[['Окно','Окно'],['Дверь','Дверь']],'type-cell')}
+ <div class="field wall-cell"><label for="wall-${esc(o.id)}">Стена</label><select id="wall-${esc(o.id)}" data-key="wallId">${o.wallId===''?'<option value="" selected>Выбери стену</option>':''}${wallOptions(o.wallId)}</select></div>
+ ${input('width','Ширина, м',o.width,'0','open-width')}
+ ${input('height','Высота, м',o.height,'0','open-height')}
+ <button class="iconbtn del-cell" title="Убрать проём" aria-label="Убрать проём" data-action="delete-opening" data-id="${esc(o.id)}">${removeIcon}</button>
+ <div class="field optional-trim" style="grid-column:1/-1"><label for="trim-${esc(o.id)}">Откосы</label><select id="trim-${esc(o.id)}" data-key="trim"><option value="flat" ${o.trim==='3d'?'':'selected'}>Обычные (без дополнительного каркаса)</option><option value="3d" ${o.trim==='3d'?'selected':''}>Объёмные 3D (добавить профили)</option></select></div>
+ <details class="optional-coords" ${hasOpeningOffset(o)||o.y!==''?'open':''}><summary style="font-size:12px;color:#245c9f;cursor:pointer;display:list-item;list-style:revert inside">Положение на стене <span class="muted" style="font-weight:400">(по желанию)</span></summary>
+ <div class="input-line opening-position">
+ ${select('xSide','Угол отсчёта',openingSide(o),[['left','От левого угла'],['right','От правого угла']],'opening-side')}
+ ${input('x','От угла до ближайшего края проёма, м',o.x,'0')}${input('y','Снизу до проёма, м',o.y,'0')}
+ </div>
+ <div class="fine" style="margin-top:6px">Смотри на стену снаружи. Сначала выбери угол, потом введи отступ от исходной стены. Смена угла сохраняет положение проёма. Высоту измеряй от низа облицовки.</div></details><p class="field-note" data-field-note hidden></p></div>`}
+function gableCard(g){return `<div class="simple-row" data-model="gable" data-id="${esc(g.id)}">
+ <div class="field wide"><label>Над какой стеной</label><select data-key="wallId"><option value="">Не указывать</option>${wallOptions(g.wallId)}</select></div>
+ ${input('width','Основание, м',g.width,'0')}${input('height','Высота треугольника, м',g.height,'0')}
+ <div class="row-result slim-result" data-gable-result="${esc(g.id)}">—</div>
+ <button class="iconbtn delete-cell" data-action="delete-gable" data-id="${esc(g.id)}" aria-label="Убрать фронтон">${removeIcon}</button></div>`}
+function cornerCard(c){return `<div class="simple-row" data-model="corner" data-id="${esc(c.id)}">
+ ${select('kind','Угол',c.kind,[['Наружный','Наружный'],['Внутренний','Внутренний']],'wide')}
+ ${input('height','Высота, м',c.height,'0')}
+ <div class="slim-result" style="color:var(--muted);font-size:12px;align-self:center">1 угол</div>
+ <button class="iconbtn delete-cell" data-action="delete-corner" data-id="${esc(c.id)}" aria-label="Убрать угол">${removeIcon}</button></div>`}
+function cutSeamInput(w){const fid='field-'+(++fieldSeq);return `<div class="field" data-model="cut-seam" data-id="${esc(w.id)}"><label for="${fid}">H-стык: ${esc(w.name)}, м</label><input id="${fid}" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Автоматически" value="${esc(state.cut.seams[w.id]||'')}" data-key="seam"></div>`}
+function socleCards(){return state.walls.map(w=>{const s=state.socle.rows[w.id]||{length:'',height:''};return `<div class="simple-row" data-model="socle" data-id="${esc(w.id)}">
+ <div class="wide" data-socle-name="${esc(w.id)}" style="align-self:center;font-weight:750">${esc(w.name)}</div>
+ ${input('length','Длина, м (если отличается)',s.length,w.length||'Как у стены')}
+ ${input('height','Высота цоколя, м',s.height,'0')}
+ ${input('openingsArea','Площадь проёмов в цоколе, м²',s.openingsArea,'0, если нет','wide')}
+ <div class="row-result slim-result" data-socle-result="${esc(w.id)}">—</div></div>`}).join('')}
+function drawWallSchemas(){const rows=state.walls.filter(w=>good(w.length)&&good(w.height));if(!rows.length)return '<div class="empty-state">Укажи размеры стен — здесь появятся схемы.</div>';
+ return rows.map(w=>{const W=p(w.length),H=p(w.height);const pxW=290,pxH=Math.max(90,Math.min(205,pxW*H/W)),ox=27,oy=20;
+ const positioned=state.openings.filter(o=>o.wallId===w.id).map(o=>({kind:o.kind,left:openingLeft(o,w.length),bottom:p(o.y),width:p(o.width),height:p(o.height)}))
+  .filter(o=>o.left>=0&&o.bottom>=0&&o.width>0&&o.height>0&&o.left+o.width<=W+1e-8&&o.bottom+o.height<=H+1e-8);
+ const fills=positioned.map(o=>{const x=ox+(o.left/W)*pxW,y=oy+pxH-(o.bottom+o.height)/H*pxH,ww=o.width/W*pxW,hh=o.height/H*pxH;return `<rect x="${x}" y="${y}" width="${ww}" height="${hh}" fill="${o.kind==='Дверь'?'#efd3b0':'#b6d8f0'}" stroke="#3770a3" stroke-width="1.2"/><path d="M${x+ww/2} ${y}v${hh}" stroke="#fff" stroke-width="1"/>`}).join('');
+ const names=state.openings.filter(o=>o.wallId===w.id).length;
+ return `<div class="schema"><div class="header-compact"><strong style="font-size:12px">${esc(w.name)}</strong><span class="fine">${fmt(W)} × ${fmt(H)} м · проёмов: ${names}${state.material.extensionOn?' · без выноса':''}</span></div><svg viewBox="0 0 344 ${pxH+47}" role="img" aria-label="Схема стены ${esc(w.name)}"><rect x="${ox}" y="${oy}" width="${pxW}" height="${pxH}" fill="#e1e8ef" stroke="#6b7c90" stroke-width="1.4"/>${fills}<line x1="${ox}" y1="${oy+pxH+8}" x2="${ox+pxW}" y2="${oy+pxH+8}" stroke="#8798a8"/><text x="172" y="${oy+pxH+23}" text-anchor="middle" font-size="11" fill="#52677e">${fmt(W)} м</text></svg>${positioned.length<names?`<div class="fine">Показаны только проёмы, у которых указано положение.</div>`:''}</div>`}).join('')}
+function render(){
+ const opened=[...document.querySelectorAll("details[data-keep][open]")].map(d=>d.id);
+ const hasSoc=state.socle.enabled;
+ $('#app').innerHTML=`<header class="top"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M5 26V11L16 5l11 6v15M5 16h22M10 16v10m12-10v10M5 26h22"/></svg></span><div><h1>Замер фасада</h1><div class="sub">BAZIS · Размеры дома и материалы</div></div></div><div class="top-controls"><button class="button small" data-action="example">Показать пример</button><button class="button small" data-action="import">Открыть замер</button><button class="button small" data-action="download">Сохранить замер</button><button class="button small warn" data-action="reset">Очистить</button></div></header>
+ <nav class="step-nav" aria-label="Разделы замера"><a href="#walls"><span class="step-index">1</span>Стены</a><a href="#openings"><span class="step-index">2</span>Окна и двери</a><a href="#extra"><span class="step-index">3</span>Цоколь и углы</a><a href="#material"><span class="step-index">4</span>Материалы</a><a href="#results"><span class="step-index">✓</span>Итог</a></nav>
+ <div class="layout"><main class="content">
+ <section class="card" id="project"><div class="card-head"><div class="head-label"><span class="number">·</span><h2>Объект</h2></div><span class="mini-badge" id="saveStatus"></span></div><div data-model="project" class="material-grid">${textInput('name','Объект или заказчик',state.project.name,'Например, дом на Абая','wide')}${textInput('address','Адрес (необязательно)',state.project.address,'Адрес объекта','wide')}</div></section>
+ <section class="card" id="walls"><div class="card-head"><div class="head-label"><span class="number">1</span><h2>Стены</h2></div><button class="button small soft" data-action="add-wall">${plusIcon} Стена</button></div><p class="description">Измерь каждую стену отдельно: длина и высота облицовки до карниза.</p><div class="rows">${state.walls.map(wallCard).join('')}</div><div class="hint">Если есть отдельный цоколь, высоту стены измеряй от его верха до карниза.</div><div class="divider"></div><div data-model="material"><label class="checkline"><input type="checkbox" data-action="toggle-extension" ${state.material.extensionOn?'checked':''}> Учесть вынос прямоугольного дома</label>${state.material.extensionOn?`<div style="max-width:260px;margin-top:12px">${input('extensionCm','Добавить с каждой стороны, см',state.material.extensionCm,'10')}</div><div class="hint">Введи стены по обходу дома. При выносе 10 см стена 10 м станет 10,20 м. Отступы проёмов измеряй от исходной стены.</div>`:'<div class="hint">Если размеры сняты по стене, а облицовка выступает, включи вынос. Если мерили уже по фасаду — не добавляй.</div>'}</div></section>
+ <section class="card" id="openings"><div class="card-head"><div class="head-label"><span class="number">2</span><h2>Окна и двери</h2></div><span class="pill weak">${state.openings.length} шт.</span></div><p class="description">Каждое окно и дверь — отдельная строка. Положение окна можно указать по желанию.</p><div class="rows" id="openingRows">${state.openings.length?state.openings.map(openingCard).join(''):'<div class="empty-state">Нет окон и дверей? Можно сразу продолжить.</div>'}</div><div class="button-bar"><button class="button small soft" data-action="add-opening" data-kind="Окно">${plusIcon} Окно</button><button class="button small soft" data-action="add-opening" data-kind="Дверь">${plusIcon} Дверь</button></div></section>
+ <section class="card" id="extra"><div class="card-head"><div class="head-label"><span class="number">3</span><h2>Цоколь, фронтоны и углы</h2></div><span class="pill weak">По необходимости</span></div><div><label class="checkline"><input type="checkbox" data-action="toggle-socle" ${hasSoc?'checked':''}> Отдельный цоколь</label></div>${hasSoc?`<div style="margin-top:13px"><p class="description">Для каждой стены укажи высоту цоколя. Длина возьмётся со стены, если не задать другую.</p><div class="rows">${socleCards()}</div><div class="warning" style="margin-top:10px">Введи только площадь части проёма, которая находится в цоколе. Если проёмов в цоколе нет, укажи 0.</div></div>`:''}
+ <div class="divider"></div><div class="section-sub">Фронтоны <button class="button small soft" data-action="add-gable">${plusIcon} Фронтон</button></div><p class="description">Треугольные участки. Панели для них считаем отдельно, рядами от основания к вершине.</p><div class="rows">${state.gables.map(gableCard).join('')||'<div class="empty-state">Фронтонов нет. Добавь, если они будут облицовываться.</div>'}</div>
+ <div class="divider"></div><div class="section-sub">Углы <span><button class="button small soft" data-action="add-corner">${plusIcon} Угол</button>${state.walls.length===4&&state.corners.length===0?` <button class="button small" data-action="four-corners">4 наружных</button>`:''}</span></div><p class="description">Наружные углы обычно закрывают пазовыми планками, внутренние — двумя J-профилями.</p><div class="rows">${state.corners.map(cornerCard).join('')||'<div class="warning">Углы ещё не указаны. Для простого дома из 4 стен обычно нужно проверить 4 наружных угла.</div>'}</div><label class="checkline" style="margin-top:14px"><input type="checkbox" data-action="toggle-corners-checked" ${state.cornersChecked?'checked':''}> ${state.corners.length?'Все углы указаны и проверены':'Углов нет — проверено'}</label></section>
+ <section class="card" id="material"><div class="card-head"><div class="head-label"><span class="number">4</span><h2>Материалы и каркас</h2></div></div><div data-model="material">
+ ${textInput('name','Название панелей (необязательно)',state.material.name,'Например, фасадная панель, цвет графит','')}
+ <div class="section-sub" style="margin-top:17px">Основные панели</div><div class="material-grid">${input('panelLength','Рабочая длина, м',state.material.panelLength,'Например, 1,05')}${input('panelHeight','Рабочая высота, м',state.material.panelHeight,'Например, 0,42')}</div><div class="hint">Укажи рабочие размеры панели с учётом замка.</div>
+  <details class="fold" id="cutSettings" data-keep style="margin-top:15px"><summary>Раскрой сайдинга</summary><div class="fold-inner">
+  <label class="checkline" style="margin-bottom:12px"><input type="checkbox" data-action="toggle-spare" ${state.material.sparePerRow?'checked':''}> Для сравнения показать запас по одной панели на ряд</label>
+  ${select('method','Способ стыковки',state.cut.method,[['h','Сайдинг с H-профилем'],['pattern','Панели с рисунком и замками']])}
+  ${state.cut.method==='pattern'?'<p class="fine">Для таких панелей показываем ориентир по рядам. Перенос остатков зависит от замков и совпадения рисунка.</p>':`<div class="material-grid">${input('kerfMm','Потеря на рез, мм',state.cut.kerfMm,'4')}${input('cutMarginMm','Допуск раскроя, мм',state.cut.cutMarginMm,'10')}${input('reservePct','Резерв (пример), %',state.cut.reservePct,'7')}${input('hStock','Длина H-планки, м',state.cut.hStock,'3')}</div>
+  <label class="checkline" style="margin-top:12px"><input type="checkbox" data-action="toggle-prefer-whole" ${state.cut.preferWhole?'checked':''}> Сначала цельные панели</label>
+  <div class="fine" style="margin-top:6px">Подбирает линии H под цельные панели и старается избежать узких вставок. Сними галочку, чтобы ограничиться минимальным числом стыков.</div>
+  <label class="checkline" style="margin-top:12px"><input type="checkbox" data-action="toggle-cross-walls" ${state.cut.crossWalls?'checked':''}> Использовать обрезки между разными стенами</label>
+  <div class="hint">По умолчанию обрезки используются только на той стене, где их режут. Второй вариант экономнее, но требует точной организации и маркировки.</div>
+  <div class="section-sub" style="margin-top:15px">Места вертикальных H-стыков</div>
+  <p class="fine" style="margin:0 0 8px">Координаты H измеряй от левого края готовой облицовки с выносом. Пустое поле включает автоподбор. Несколько координат вводи через точку с запятой.</p>
+  <div class="material-grid">${state.walls.map(w=>cutSeamInput(w)).join('')}</div>
+  <div class="warning" style="margin-top:12px">Перед заказом проверь положения H со строителем. Цельные панели рассчитаны по геометрии. При монтаже может потребоваться подрезка. Проверь замки, рисунок и обрамление проёмов.</div>`}
+  </div></details>
+ ${hasSoc?`<div class="section-sub" style="margin-top:18px">Панели цоколя</div><div class="material-grid">${input('soclePanelLength','Рабочая длина, м',state.material.soclePanelLength,'0')}${input('soclePanelHeight','Рабочая высота, м',state.material.soclePanelHeight,'0')}</div>`:''}
+ <div class="divider"></div><div class="section-sub">Каркас по схеме монтажника</div><div class="field"><span class="field-label">Шаг стоек 60×27</span><div class="chips" style="margin-top:5px"><button type="button" class="chip ${state.material.step==='40'?'active':''}" data-action="step" data-value="40">Мягкие · 40 см</button><button type="button" class="chip ${state.material.step==='50'?'active':''}" data-action="step" data-value="50">Жёсткие · 50 см</button><button type="button" class="chip ${state.material.step!=='40'&&state.material.step!=='50'?'active':''}" data-action="step-custom">Свой шаг</button></div></div><div style="margin-top:10px" class="material-grid">${input('step','Шаг стоек, см',state.material.step,'50')}</div><div class="hint">Перемычки 27×28 над и под окном считаются автоматически.</div><details class="fold" id="hardwareDetails" data-keep style="margin-top:18px"><summary>Профили, крепёж и планки</summary><div class="fold-inner"><div class="material-grid">${input('verticalStock','Длина стойки 60×27, м',state.material.verticalStock,'3')}${input('verticalKerfMm','Пропил 60×27, мм',state.material.verticalKerfMm,'4')}${input('guideStock','Длина направляющей 27×28, м',state.material.guideStock,'3')}${input('guideKerfMm','Пропил направляющей, мм',state.material.guideKerfMm,'4')}</div><div class="divider"></div><div class="section-sub">Подвесы и крепёж</div><div class="material-grid">${input('bracketsPerPost','Подвесов на стойку, шт.',state.material.bracketsPerPost,'4')}${input('dowelsPerBracket','Дюбелей на подвес, шт.',state.material.dowelsPerBracket,'2')}${input('screwsPerBracket','ПШ16 на подвес, шт. (если известно)',state.material.screwsPerBracket,'Не указано','wide')}</div><label class="checkline" style="margin-top:12px"><input type="checkbox" data-action="toggle-brackets-height" ${state.material.bracketsOnAnyHeight?'checked':''}> Норма подвесов подтверждена и для другой высоты</label><div class="hint">По словам монтажника, на стойку высотой 3 м — 4 подвеса, на подвес — 2 распорных дюбеля. ПШ16 на панели и другие узлы сюда не входят. Для стойки другой высоты норму подтверждают отдельно.</div><div class="divider"></div><div class="section-sub">J-профили и наружные углы</div><label class="checkline"><input type="checkbox" data-action="toggle-j" ${state.material.jTopBottom?'checked':''}> J-профиль по верху и низу стен</label><div class="material-grid" style="margin-top:12px">${select('cornerStyle','Наружные углы',state.material.cornerStyle,[['paz','Пазовый сложный угол'],['pieces','Отдельные угловые панели']],'wide')}${input('jStock','Длина J-профиля, м',state.material.jStock,'3')}${input('jKerfMm','Пропил J-профиля, мм',state.material.jKerfMm,'4')}${state.material.cornerStyle==='pieces'?input('cornerPieceHeight','Рабочая высота угловой панели, м',state.material.cornerPieceHeight,'Например, 0,42'):input('externalStock','Длина пазового угла, м',state.material.externalStock,'3')}</div><div class="hint">J идёт непрерывно вверху и внизу стен, на внутренний угол — два вертикальных J. Наружный угол считают по высоте. Обрезки углов с рисунком используют только при совпадении замков и швов.</div></div></details>
+ </div></section>
+ <details class="fold" id="schematics" data-keep><summary><span>Схемы стен <span class="fold-description">· проверка расположения проёмов</span></span></summary><div class="fold-inner" id="schematicsBody"></div></details>
+ <details class="fold" id="notes" data-keep><summary>Заметки к замеру</summary><div class="fold-inner field" data-model="project"><label for="project-notes">Что нужно уточнить на объекте</label><textarea id="project-notes" data-key="note" placeholder="Например: окна с откосами, углы, наличие утеплителя, высота цоколя...">${esc(state.project.note)}</textarea></div></details>
+ <section class="card" id="mount" aria-labelledby="mountTitle"><div class="card-head"><h2 id="mountTitle" tabindex="-1">Карта монтажника</h2></div><div id="mountBody"></div></section>
+ <div class="footer">Расчёт работает без интернета. Замер автоматически сохраняется в этом браузере. Для переноса на другое устройство нажми «Сохранить замер».</div>
+ </main><aside class="aside" id="results" tabindex="0" aria-label="Результат замера, независимая прокрутка"><section class="card totals-card"><div class="totals-head"><h2>Результат</h2></div><div class="totals-body" id="summary"></div></section></aside></div>
+ <div class="mobile-total" id="mobileTotal"><div><div class="mobile-result-label" id="mobileResultLabel">Чистая площадь фасада</div><strong class="mobile-result-value" id="mobileResultValue">— м²</strong></div><a href="#results">К расчёту <span aria-hidden="true">→</span></a></div>
+ <input id="fileImport" type="file" accept="application/json,.json" hidden>`;
+ for(const id of opened){const node=document.getElementById(id);if(node)node.open=true}
+ renderSummary();save();
+}
+// Укладка отрезков по покупным профилям: обрезки можно использовать повторно.
+function profileKerfValid(mm){
+ return Number.isInteger(mm)&&mm>=0&&mm<=20;
+}
+function profileUse(length,stock,kerfMm){
+ return Math.abs(length-stock)<1e-8?stock:length+kerfMm/1000;
+}
+function packProfileCuts(parts,stock,kerfMm,seed=[]){
+ const eps=1e-8;
+ if(!profileKerfValid(kerfMm)||!(stock>0)||parts.some(q=>!(q.length>0)||profileUse(q.length,stock,kerfMm)>stock+eps))return null;
+ const sorted=[...parts].sort((a,b)=>b.length-a.length);
+ const bins=seed.map(b=>({used:b.used,parts:[...b.parts]}));
+ const space=bins.filter(b=>b.used<stock-eps);
+ const short=[], whole=[];
+ for(const part of sorted){
+  const used=profileUse(part.length,stock,kerfMm);
+  if(used>=stock-eps){
+   const bin={used,parts:[part]};
+   whole.push(bin);bins.push(bin);
+   continue;
+  }
+  short.push({part,used});
+  let best;
+  for(const bin of space)if(bin.used+used<=stock+eps&&(!best||bin.used>best.used))best=bin;
+  if(!best){best={used:0,parts:[]};bins.push(best);space.push(best);}
+  best.used+=used;
+  best.parts.push(part);
+ }
+ if(seed.length||short.length>48)return bins;
+ const lower=Math.max(Math.ceil((short.reduce((n,q)=>n+q.used,0)-eps)/stock),short.filter(q=>q.used>stock/2+eps).length);
+ let best=bins,budget=4500;
+ // shortcut: keep the verified layout when the search budget is exhausted on a larger set.
+ for(let target=bins.length-whole.length-1;target>=lower&&budget>0;target--){
+  const slots=Array.from({length:target},()=>({used:0,parts:[]}));
+  function place(i){
+   if(i===short.length)return true;
+   if(--budget<0)return false;
+   const {part,used}=short[i], equivalent=new Set();
+   for(const bin of slots){
+    if(bin.used+used>stock+eps||equivalent.has(bin.used))continue;
+    const before=bin.used;
+    equivalent.add(before);
+    bin.used+=used;bin.parts.push(part);
+    if(place(i+1))return true;
+    bin.used=before;bin.parts.pop();
+    if(budget<0)break;
+   }
+   return false;
+  }
+  if(!place(0))break;
+  best=[...whole,...slots];
+ }
+ return best;
+}
+function profilePlan(groups,stock,kerfMm){
+ const byGroup=groups.map(group=>packProfileCuts(group,stock,kerfMm));
+ return {stock,kerfMm,bins:byGroup.every(Boolean)?byGroup.flat():null};
+}
+function breakRun(length,stock){const result=[];let n=Math.floor((length+1e-8)/stock);const rem=length-n*stock;for(let i=0;i<n;i++)result.push(stock);if(rem>1e-7)result.push(rem);return result}
+// Полные профили считаем сразу, а повторно используем только короткие остатки.
+
+function canExtendFacade(s){
+ if(s.walls.length!==4||s.corners.some(c=>c.kind==='Внутренний'))return false;
+ const lengths=s.walls.map(w=>p(w.length));
+ if(lengths.some(n=>!(n>0)))return true;
+ return Math.abs(lengths[0]-lengths[2])<=0.001+1e-8&&Math.abs(lengths[1]-lengths[3])<=0.001+1e-8;
+}
+
+function calculateCut(s) {
+ const c=s.cut||{}, m=s.material||{}, issues=[], notes=[], wallCuts=[], all=[];
+ const mm=x=>Math.round(x*1000);
+ const stockM=p(m.panelLength), rowM=p(m.panelHeight), extM=m.extensionOn?p(m.extensionCm)/100:0;
+ const kerf=p(c.kerfMm), reserve=p(c.reservePct), hStock=p(c.hStock), margin=p(c.cutMarginMm??'10');
+ const preferWhole=c.preferWhole!==false;
+ const invalid=(...messages)=>({status:'invalid',issues:messages});
+ if(!s.walls.length||s.walls.some(w=>!good(w.length)||!good(w.height))||!good(m.panelLength)||!good(m.panelHeight))
+  return {status:'missing',issues:['Для раскроя заполни стены и рабочие размеры панелей.']};
+ if(!(stockM>=.1&&stockM<=20&&rowM>=.01&&rowM<=3&&Number.isFinite(extM)&&extM>=0&&extM<=1))return invalid('Проверь длину и рабочую высоту панелей, а также вынос.');
+ if(c.method==='pattern')return {status:'estimate',issues:['Соединение панелей и перенос остатков зависят от замков и совпадения рисунка.']};
+ if(!(Number.isInteger(kerf)&&kerf>=0&&kerf<=20))return invalid('Потеря на рез: укажи целое число от 0 до 20 мм.');
+ if(!(Number.isInteger(margin)&&margin>=0&&margin<=100))return invalid('Допуск раскроя: укажи от 0 до 100 мм.');
+ if(!(Number.isFinite(reserve)&&reserve>=0&&reserve<=100))return invalid('Резерв: укажи от 0 до 100%.');
+ if(!(Number.isFinite(hStock)&&hStock>.1&&hStock<=20))return invalid('Длина H-планки: укажи от 0,1 до 20 м.');
+ if(m.extensionOn&&!canExtendFacade(s))return invalid('Автоматический вынос доступен только для четырёх наружных стен прямоугольного дома с равными противоположными сторонами.');
+ const stock=mm(stockM), rowHeight=mm(rowM), ext=mm(extM), capacity=stock-margin;
+ const fits=n=>n===stock||n+kerf<=capacity;
+ const consumption=q=>q.length+(q.length===stock?0:kerf);
+ const comfort=Math.min(500,Math.floor(stock/10));
+ let fullBaseline=0, totalH=0, autoUsed=false, extraH=0;
+
+ function pieceType(q){
+  if(q.length!==stock)return 'cut';
+  return q.shaped?'notch':q.height<rowHeight?'height':'whole';
+ }
+ function layout(w,length,seams,rows){
+  const stops=[0,...seams,length];
+  return rows.map(({y0,y1,active,full},i)=>{
+   const parts=[];
+   for(let j=1;j<stops.length;j++){
+    let cursor=stops[j-1],end=stops[j];
+    for(const o of full){
+     if(o.x>=end)break;
+     if(o.x+o.w<=cursor)continue;
+     if(cursor<o.x)add(cursor,o.x);
+     cursor=Math.min(end,o.x+o.w);
+    }
+    if(cursor<end)add(cursor,end);
+   }
+   function add(start,end){
+    const notches=active.filter(o=>o.x<end&&o.x+o.w>start).map(o=>({
+     left:Math.max(start,o.x)-start,right:Math.min(end,o.x+o.w)-start,
+     bottom:Math.max(y0,o.y)-y0,top:Math.min(y1,o.y+o.h)-y0
+    }));
+    const q={wallId:w.id,wall:w.name,row:i+1,start,end,length:end-start,height:y1-y0,shaped:notches.length>0,notches};
+    q.type=pieceType(q);
+    parts.push(q);
+   }
+   return {row:i+1,y0,y1,parts};
+  });
+ }
+ function automaticSeams(w,length,needed,openings,rows){
+  const safe=x=>openings.every(o=>x<=o.x-100||x>=o.x+o.w+100);
+  const minSpan=Math.min(150,Math.floor(stock/8));
+  function positions(lo,hi){
+   if(lo>hi)return [];
+   const budget=Math.max(12,Math.min(180,Math.floor(18000/(rows.length*(1+openings.length)))));
+   const stride=Math.max(10,Math.ceil((hi-lo)/budget/10)*10);
+   const values=new Set([lo,hi,Math.round((lo+hi)/2)]);
+   for(let x=Math.ceil(lo/stride)*stride;x<=hi;x+=stride)values.add(x);
+   for(const o of openings){
+    for(const edge of [o.x-100,o.x+o.w+100]){
+     values.add(edge);
+     values.add(edge-stock);
+    }
+   }
+   return [...values].filter(x=>x>=lo&&x<=hi&&safe(x));
+  }
+  if(needed<=1){
+   if(needed===0&&fits(length))return [];
+   const choices=[];
+   function score(seams){
+    const stops=[0,...seams,length];
+    if(stops.slice(1).some((x,j)=>x-stops[j]>stock))return;
+    const parts=layout(w,length,seams,rows).flatMap(row=>row.parts);
+    if(parts.some(q=>!fits(q.length)))return;
+    const whole=parts.filter(q=>q.type==='whole').length;
+    const shortest=parts.reduce((n,q)=>Math.min(n,q.length),stock);
+    const full=parts.filter(q=>q.length===stock).length;
+    const distance=seams.reduce((n,x,i)=>n+Math.abs(x-length*(i+1)/(seams.length+1)),0);
+    choices.push({seams,whole,comfort:Math.min(shortest,comfort),shortest,full,distance,count:packPieces(parts).length});
+   }
+   for(const x of positions(Math.max(minSpan,length-stock),Math.min(stock,length-minSpan)))score([x]);
+   // An extra H can make a stock-length span fit between the openings.
+   if(preferWhole&&needed===1&&length<2*stock){
+    for(const x of positions(minSpan,length-stock-minSpan)){
+     if(safe(x+stock))score([x,x+stock]);
+    }
+   }
+   const rank=preferWhole
+    ? (a,b)=>b.whole-a.whole||b.comfort-a.comfort||a.seams.length-b.seams.length||a.count-b.count||b.full-a.full||b.shortest-a.shortest||a.distance-b.distance
+    : (a,b)=>a.count-b.count||a.seams.length-b.seams.length||b.full-a.full||a.distance-b.distance;
+   if(choices.length)return choices.sort(rank)[0].seams;
+  }
+  // Find a complete route when spacing the minimum number of H-lines is blocked by an opening.
+  const delta=new Int16Array(length+1);
+  for(const o of openings){
+   const first=Math.max(1,o.x-99),last=Math.min(length-1,o.x+o.w+99);
+   if(first<=last){delta[first]++;delta[last+1]--;}
+  }
+  const previous=new Int32Array(length+1).fill(-1);
+  const segments=new Int16Array(length+1), fullSpans=new Int16Array(length+1);
+  const queue=new Int32Array(length+1);
+  const bestBefore=(a,b)=>segments[a]<segments[b]||segments[a]===segments[b]&&fullSpans[a]>=fullSpans[b];
+  let head=0,tail=0,blocked=0;
+  for(let x=1;x<=length;x++){
+   blocked+=delta[x];
+   const enters=x-minSpan;
+   if(enters>=0&&(enters===0||previous[enters]>=0)){
+    while(tail>head&&bestBefore(enters,queue[tail-1]))tail--;
+    queue[tail++]=enters;
+   }
+   while(head<tail&&queue[head]<x-capacity+kerf)head++;
+   if(blocked&&x!==length)continue;
+   let prev=head<tail?queue[head]:-1;
+   const exact=x-stock;
+   const full=exact>=0&&(exact===0||previous[exact]>=0);
+   if(full&&(prev<0||segments[exact]<segments[prev]||segments[exact]===segments[prev]&&preferWhole&&fullSpans[exact]+1>fullSpans[prev]))prev=exact;
+   if(prev<0)continue;
+   previous[x]=prev;
+   segments[x]=segments[prev]+1;
+   fullSpans[x]=fullSpans[prev]+(x-prev===stock?1:0);
+  }
+  if(previous[length]<0||segments[length]>33)return null;
+  const seams=[];
+  for(let x=previous[length];x>0;x=previous[x])seams.push(x);
+  return seams.reverse();
+ }
+ function packPieces(items,refine=false){
+  const sorted=[...items].sort((a,b)=>b.length-a.length||a.row-b.row||a.start-b.start);
+  const full=sorted.filter(q=>q.length===stock).map(q=>({used:stock,capacity:stock,parts:[q]}));
+  const cut=sorted.slice(full.length), bins=[];
+  for(const q of cut){
+   const used=consumption(q);
+   let slot=null;
+   for(const b of bins)if(b.used+used<=capacity&&(!slot||b.used>slot.used))slot=b;
+   if(!slot){slot={used:0,capacity,parts:[]};bins.push(slot);}
+   slot.parts.push(q);
+   slot.used+=used;
+  }
+  if(!refine||cut.length>180||bins.length<2)return [...full,...bins];
+  const cutLength=cut.reduce((sum,q)=>sum+consumption(q),0);
+  const lower=Math.max(Math.ceil(cutLength/capacity),cut.filter(q=>consumption(q)>capacity/2).length);
+  if(bins.length<=lower)return [...full,...bins];
+  const groups=new Map();
+  for(const item of cut){
+   const size=consumption(item);
+   if(!groups.has(size))groups.set(size,[]);
+   groups.get(size).push(item);
+  }
+  const sizes=[...groups.keys()], counts=sizes.map(size=>groups.get(size).length);
+  // shortcut: keep the greedy layout if the bounded search runs out of work during live input.
+  let budget=12000, best=bins;
+  const patterns=new Map();
+  function patternsFor(i){
+   if(patterns.has(i))return patterns.get(i);
+   const result=[], picked=[];
+   function enumerate(j,left){
+    if(--budget<0)return;
+    if(j===sizes.length){
+     result.push({left,picked:[...picked]});
+     return;
+    }
+    const limit=Math.min(Math.floor(left/sizes[j]),counts[j]-(i===j?1:0));
+    for(let n=limit;n>=0&&budget>=0;n--){
+     if(n)picked.push([j,n]);
+     enumerate(j+1,left-n*sizes[j]);
+     if(n)picked.pop();
+    }
+   }
+   enumerate(i,capacity-sizes[i]);
+   result.sort((a,b)=>a.left-b.left);
+   patterns.set(i,result);
+   return result;
+  }
+  for(let target=bins.length-1;target>=lower&&budget>=0;target--){
+   const stockCounts=counts.slice(), solution=[], failed=new Set();
+   function fill(i,num,left,first){
+    while(i<sizes.length&&!stockCounts[i]){i++;first=0;}
+    if(i===sizes.length)return true;
+    if(num<=0||--budget<0)return false;
+    const token=[num,first,...stockCounts.slice(i)].join(',');
+    if(failed.has(token))return false;
+    const options=patternsFor(i);
+    stockCounts[i]--;
+    for(let k=first;k<options.length&&budget>=0;k++){
+     const pattern=options[k];
+     if(pattern.left>left)break;
+     if(pattern.picked.some(([j,n])=>stockCounts[j]<n))continue;
+     for(const [j,n] of pattern.picked)stockCounts[j]-=n;
+     solution.push({i,pattern});
+     if(fill(i,num-1,left-pattern.left,k))return true;
+     solution.pop();
+     for(const [j,n] of pattern.picked)stockCounts[j]+=n;
+    }
+    stockCounts[i]++;
+    failed.add(token);
+    return false;
+   }
+   if(!fill(0,target,target*capacity-cutLength,0))break;
+   const queues=sizes.map(size=>[...groups.get(size)]);
+   best=solution.map(({i,pattern})=>({
+    capacity,used:capacity-pattern.left,parts:[queues[i].shift(),...pattern.picked.flatMap(([j,n])=>queues[j].splice(0,n))]
+   }));
+  }
+  return [...full,...best];
+ }
+
+ const openingsByWall=new Map();
+ for(const o of s.openings){
+  if(!openingsByWall.has(o.wallId))openingsByWall.set(o.wallId,[]);
+  openingsByWall.get(o.wallId).push(o);
+ }
+ for(const w of s.walls){
+  const orig=p(w.length), heightM=p(w.height), height=mm(heightM), length=mm(orig)+2*ext;
+  if(!(orig>.05&&orig<=150&&heightM>.05&&heightM<=30))return invalid(`Проверь размеры стены «${w.name}».`);
+  const openings=[];
+  for(const [i,op] of (openingsByWall.get(w.id)||[]).entries()){
+   if(!hasOpeningOffset(op)||op.y===''){
+    const missingX=!hasOpeningOffset(op);
+    const label=op.kind+' №'+(i+1)+' на стене «'+w.name+'»';
+    const message=label+': для раскроя укажи '+(missingX?'отступ от угла.':op.kind==='Дверь'?'отступ снизу. Для двери снизу введи 0.':'отступ снизу.');
+    return {...invalid(message),positionIssue:{model:'opening',id:op.id,key:missingX?'x':'y'}};
+   }
+   const x=openingLeft(op,w.length), y=p(op.y), width=p(op.width), h=p(op.height);
+   if(!(x>=0&&y>=0&&width>0&&h>0))return invalid(`«${w.name}»: проверь размеры и отступ проёма от выбранного угла.`);
+   if(x+width>orig+1e-7||y+h>heightM+1e-7)return invalid(`«${w.name}»: проём выходит за границу стены.`);
+   const o={x:mm(x)+ext,y:mm(y),w:mm(width),h:mm(h),kind:op.kind};
+   if(!o.w||!o.h)return invalid(`«${w.name}»: размер проёма меньше 1 мм.`);
+   if(openings.some(v=>v.x<o.x+o.w&&v.x+v.w>o.x&&v.y<o.y+o.h&&v.y+v.h>o.y))return invalid(`«${w.name}»: проёмы пересекаются.`);
+   openings.push(o);
+  }
+  openings.sort((a,b)=>a.x-b.x);
+  const needed=Math.ceil(length/stock)-1, count=Math.ceil(height/rowHeight);
+  if(count>300||needed>30)return invalid(`«${w.name}»: размеры слишком велики для автоматического раскроя.`);
+  const rows=Array.from({length:count},(_,i)=>{
+   const y0=i*rowHeight,y1=Math.min(height,y0+rowHeight);
+   const intersect=openings.filter(o=>o.y<y1&&o.y+o.h>y0);
+   const full=intersect.filter(o=>o.y<=y0&&o.y+o.h>=y1);
+   return {y0,y1,full,active:intersect.filter(o=>!full.includes(o))};
+  });
+  const saved=String(c.seams?.[w.id]??'').trim();
+  let seams;
+  if(saved){
+   const values=saved.split(';').map(x=>p(x));
+   if(values.some(x=>!Number.isFinite(x))||values.length>32)return invalid(`«${w.name}»: введи координаты H через точку с запятой, например 3,03; 9,03.`);
+   seams=values.map(mm);
+  }else{
+   seams=automaticSeams(w,length,needed,openings,rows);
+   if(!seams)return invalid(`«${w.name}»: с этой длиной панели не удалось провести H-стыки с отступом от проёмов. Проверь размеры, ручные координаты или способ соединения панелей по инструкции производителя.`);
+   autoUsed=true;
+   extraH+=Math.max(0,seams.length-needed);
+  }
+  if(seams.some((x,i)=>x<=0||x>=length||(i>0&&x<=seams[i-1])))return invalid(`«${w.name}»: координаты H должны идти по возрастанию внутри стены.`);
+  if(seams.some(x=>openings.some(o=>x>o.x&&x<o.x+o.w)))return invalid(`«${w.name}»: H-стык пересекает окно или дверь.`);
+  if(seams.some(x=>openings.some(o=>Math.abs(x-o.x)<200||Math.abs(x-o.x-o.w)<200)))notes.push(`«${w.name}»: H ближе 20 см к проёму. Проверь опору и крепление.`);
+  const stops=[0,...seams,length];
+  if(stops.slice(1).some((v,i)=>v-stops[i]>stock))return invalid(`«${w.name}»: между стыками нужен отрезок длиннее ${fmt(stockM)} м.`);
+  const rowPlans=layout(w,length,seams,rows), parts=rowPlans.flatMap(row=>row.parts);
+  if(parts.some(q=>!fits(q.length)))return invalid(`«${w.name}»: деталь не помещается с учётом пропила и допуска. Измени положение H.`);
+  if(all.length+parts.length>25000)return invalid('Для подробного раскроя раздели замер на части. Допустимо до 25000 деталей за один расчёт.');
+  wallCuts.push({id:w.id,name:w.name,length,height,rows:count,seams,mode:saved?'manual':'auto',parts,rowPlans,openings});
+  all.push(...parts);
+  fullBaseline+=Math.ceil(length/stock)*count;
+  totalH+=seams.length*Math.ceil(height/mm(hStock));
+ }
+ if(!all.length)return invalid('Нет участков для облицовки. Проверь размеры стен и проёмов.');
+ const stats=wallCuts.map(w=>{
+  const bins=packPieces(w.parts,true);
+  return {...w,panels:bins.length,whole:w.parts.filter(q=>q.type==='whole').length,bins};
+ });
+ const bins=stats.flatMap(w=>w.bins);
+ const packedAcross=packPieces(all,true);
+ const cross=packedAcross.length<bins.length?packedAcross:bins;
+ const rank={whole:0,notch:1,height:2,cut:3};
+ const chosen=[...(c.crossWalls?cross:bins)].sort((a,b)=>rank[a.parts[0].type]-rank[b.parts[0].type]);
+ const partsAssigned=chosen.flatMap(b=>b.parts);
+ if(partsAssigned.length!==all.length||new Set(partsAssigned).size!==all.length||chosen.some(b=>b.used>b.capacity))
+  return invalid('Не удалось сверить карту раскроя. Проверь размеры или раздели замер.');
+ const totals={whole:0,notch:0,height:0,cut:0};
+ for(const q of all)totals[q.type]++;
+ const minimum=all.reduce((n,q)=>Math.min(n,q.length),stock);
+ const shapeCount=all.filter(q=>q.shaped).length;
+ const rowsTotal=stats.reduce((n,w)=>n+w.rows,0);
+ const usedMm=chosen.reduce((n,b)=>n+b.used,0), totalLengthMm=all.reduce((n,q)=>n+q.length,0);
+ const amountReserve=Math.ceil(chosen.length*reserve/100-1e-10);
+ if(autoUsed)notes.push('Автоматические линии H проверь по стенам. Под каждым стыком нужна опора.');
+ if(extraH)notes.push(`Дополнительных линий H: ${extraH}.`);
+ if(minimum<comfort)notes.push(`Самая короткая деталь ${minimum} мм. Проверь, как её закрепить.`);
+ if(margin)notes.push(`На резаной заготовке оставлено минимум ${margin} мм сверх пропила.`);
+ if(s.gables.length||s.socle.enabled)notes.push('Карта раскроя покрывает основные стены. Фронтоны и цоколь считают отдельно.');
+ notes.push('Перед нарезкой проверь длину заготовок, посадку в пазы и зазоры выбранной системы.');
+ return {status:'ready',issues,notes,wallCuts:stats,bins:chosen,rawBins:bins,crossBins:cross,panelCount:chosen.length,
+  perWallCount:bins.length,crossCount:cross.length,reserve:amountReserve,reservePct:reserve,withReserve:chosen.length+amountReserve,
+  cutKerf:kerf,cutMargin:margin,preferWhole,stock,stockM,rowHeight:rowM,parts:all,rowsTotal,oldBaseline:fullBaseline,oldBonus:rowsTotal,
+  hBars:totalH,totalLengthMm,usedMm,wasteMm:chosen.length*stock-usedMm,shapeCount,
+  wholePanels:totals.whole,notchedFull:totals.notch,topFull:totals.height,cuts:totals.cut,minimum,
+  reusedParts:all.length-chosen.length,autoUsed,onlyWalls:!!(s.gables.length||s.socle.enabled)};
+}
+
+function planGuides(walls, openings, extra, stock, kerfMm){
+ const eps=1e-8;
+ const wallParts=walls.map(w=>['Верх стены','Низ стены'].flatMap(side=>
+  breakRun(p(w.length)+2*extra,stock).map((length,i)=>({wall:w.name,where:side+' · деталь '+(i+1),length,window:false}))));
+ const windowParts=walls.flatMap(w=>(openings.get(w.id)||[]).filter(o=>o.kind==='Окно').flatMap((o,i)=>
+  ['над окном','под окном'].map(side=>({wall:w.name,where:`Окно ${i+1} · ${side}`,length:p(o.width),window:true}))));
+ const result={stock,kerfMm,windowCount:windowParts.length,windowMeters:windowParts.reduce((n,q)=>n+q.length,0)};
+ if(!profileKerfValid(kerfMm))
+  return {...result,issue:'Укажи пропил для направляющих от 0 до 20 мм.'};
+ const used=q=>profileUse(q.length,stock,kerfMm);
+ if(windowParts.some(q=>used(q)>stock+eps))
+  return {...result,issue:'Перемычка не помещается с учётом пропила. Проверь ширину окна или длину заготовки 27×28.'};
+ if(wallParts.some(list=>list.some(q=>used(q)>stock+eps)))
+  return {...result,issue:'Одна из деталей верха или низа стены не помещается с учётом пропила. Уточни длину заготовки 27×28 или положение стыка.'};
+ const wallsOnly=profilePlan(wallParts,stock,kerfMm).bins;
+ const windowsOnly=packProfileCuts(windowParts,stock,kerfMm);
+ const separate=[...wallsOnly,...windowsOnly];
+ const reused=packProfileCuts(windowParts,stock,kerfMm,wallsOnly);
+ const pooled=packProfileCuts([...wallParts.flat(),...windowParts],stock,kerfMm);
+ const bins=[separate,reused,pooled].reduce((best,plan)=>plan.length<best.length?plan:best);
+ return {...result,wallBars:wallsOnly.length,windowBars:windowsOnly.length,separate:separate.length,total:bins.length,bins};
+}
+
+function calculate(s=state){const errors=[],warnings=[],fieldIssues=[];
+ let gross=0,openingTotal=0,mainNet=0,wallLength=0,faceLength=0,verticalLines=0,verticalMeters=0,guideMeters=0;
+ const target=(model,id,key)=>({model,id,key});
+ function addFieldIssue(message,...targets){
+  errors.push(message);
+  fieldIssues.push({message,targets});
+ }
+ const wallAreas=[];let validWalls=true,dimensionsReady=true;
+ const mat=s.material||{};
+ const ext=p(mat.extensionCm)/100,extra=mat.extensionOn?(Number.isFinite(ext)&&ext>=0&&ext<=1?ext:NaN):0;
+ const extensionAllowed=!mat.extensionOn||canExtendFacade(s);
+ const extensionValid=Number.isFinite(extra)&&extensionAllowed;
+ if(!Number.isFinite(extra)){errors.push('Проверь вынос фасада: укажи от 0 до 100 см.');validWalls=false;}
+ if(!extensionAllowed){
+  errors.push('Автоматический вынос требует четыре наружные стены прямоугольного дома с попарно равными противоположными сторонами. Для другого фасада отключи его и введи фактические размеры облицовки.');
+  validWalls=false;
+ }
+ const openingsByWall=new Map(s.walls.map(w=>[w.id,[]]));
+ for(const [i,o] of s.openings.entries()){
+  if(openingsByWall.has(o.wallId))openingsByWall.get(o.wallId).push(o);
+  else{addFieldIssue('В строке '+(i+1)+' («'+o.kind+'») выбери стену.',target('opening',o.id,'wallId'));validWalls=false;}
+ }
+ for(const w of s.walls){
+  const l=p(w.length),h=p(w.height);
+  if(!(l>0&&h>0&&l<=2000&&h<=150)){
+   validWalls=false;dimensionsReady=false;
+   const keys=[];
+   if(!(l>0&&l<=2000))keys.push('length');
+   if(!(h>0&&h<=150))keys.push('height');
+   addFieldIssue('Проверь '+(keys.length===2?'длину и высоту':keys[0]==='length'?'длину':'высоту')+' стены «'+(w.name||'Стена')+'».',...keys.map(k=>target('wall',w.id,k)));
+   wallAreas.push({id:w.id,valid:false,area:NaN});continue;
+  }
+  const faceL=l+2*(extensionValid?extra:0),area=faceL*h;
+  gross+=area;wallLength+=l;faceLength+=faceL;
+  let sub=0,wallOpenValid=true;
+  const positioned=[];
+  const windows=openingsByWall.get(w.id);
+  for(const [i,o] of windows.entries()){
+   const name=o.kind+' №'+(i+1);
+   const label=name+' на стене «'+w.name+'»';
+   function issue(message,...keys){
+    addFieldIssue(message,...keys.map(k=>target('opening',o.id,k)));
+    wallOpenValid=false;
+   }
+   const ow=p(o.width),oh=p(o.height);
+   const sizeKeys=[];
+   if(!(ow>0))sizeKeys.push('width');
+   if(!(oh>0))sizeKeys.push('height');
+   if(sizeKeys.length){issue(label+': укажи '+(sizeKeys.length===2?'ширину и высоту':sizeKeys[0]==='width'?'ширину':'высоту')+'.',...sizeKeys);continue;}
+   if(ow>l+1e-8||oh>h+1e-8){
+    issue(label+': проём больше стены.',...(ow>l+1e-8?['width']:[]),...(oh>h+1e-8?['height']:[]));
+   }
+   sub+=ow*oh;
+   const x=openingLeft(o,w.length),y=p(o.y);
+   if(hasOpeningOffset(o)&&(!(x>=0)||!Number.isFinite(x))){
+    const side=openingSide(o)==='right'?'правого':'левого';
+    issue('Неправильное расстояние от '+side+' угла. '+label+'.','x');
+   }
+   if(o.y!==''&&(!(y>=0)||!Number.isFinite(y)))issue(label+': проверь расстояние снизу.','y');
+   if(Number.isFinite(x)&&x>=0&&x+ow>l+1e-8)issue(label+': проём выходит за правый край стены.','x');
+   if(Number.isFinite(y)&&y>=0&&y+oh>h+1e-8)issue(label+': проём выходит выше стены.','y');
+   if(Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&y>=0&&x+ow<=l+1e-8&&y+oh<=h+1e-8)positioned.push({o,name,x,y,w:ow,h:oh});
+   if((!hasOpeningOffset(o))!==(o.y===''))warnings.push(label+': задано только одно расстояние.');
+  }
+  const reported=new Set();
+  for(let i=0;i<positioned.length;i++)for(let j=i+1;j<positioned.length;j++){
+   const a=positioned[i],b=positioned[j];
+   if(reported.has(a.o)&&reported.has(b.o))continue;
+   if(Math.min(a.x+a.w,b.x+b.w)>Math.max(a.x,b.x)+1e-7&&Math.min(a.y+a.h,b.y+b.h)>Math.max(a.y,b.y)+1e-7){
+    addFieldIssue('На стене «'+w.name+'» проёмы пересекаются: '+a.name+' и '+b.name+'. Проверь углы отсчёта и отступы.',
+     target('opening',b.o.id,'x'),target('opening',a.o.id,'x'));
+    reported.add(a.o);reported.add(b.o);
+    wallOpenValid=false;
+   }
+  }
+  if(sub>area+1e-8){errors.push('На стене «'+w.name+'» площадь проёмов больше площади стены.');wallOpenValid=false;}
+  openingTotal+=sub;mainNet+=Math.max(0,area-sub);
+  wallAreas.push({id:w.id,valid:wallOpenValid&&extensionValid,area:Math.max(0,area-sub),gross:area,holes:sub,faceL});
+  if(!wallOpenValid)validWalls=false;
+ }
+ if(!s.walls.length){errors.push('Добавь хотя бы одну стену.');validWalls=false;dimensionsReady=false}
+ let gableArea=0,gableValid=true;
+ const geometryChecks=[];
+ for(const g of s.gables){
+  const width=p(g.width),height=p(g.height);
+  if(!(width>0&&height>0&&width<=2000&&height<=150)){
+   errors.push('У фронтона проверь основание и высоту.');gableValid=false;continue;
+  }
+  gableArea+=width*height/2;
+  const wall=s.walls.find(w=>w.id===g.wallId);
+  if(wall&&good(wall.length)&&width>p(wall.length)+1e-8)geometryChecks.push('На стене «'+wall.name+'» фронтон шире стены. Проверь основание и свесы.');
+ }
+ let socleArea=0,socleOpeningArea=0,socleValid=true,missingSocleHeights=0,missingSocleOpenings=0;
+ const socleAreas=[];
+ if(s.socle.enabled)for(const w of s.walls){
+  const r=s.socle.rows[w.id]||{length:'',height:''};
+  if(r.height===''){missingSocleHeights++;socleAreas.push({id:w.id,area:0});continue;}
+  const len=r.length!==''?p(r.length):p(w.length),h=p(r.height),gross=len*h;
+  const entered=String(r.openingsArea??'').trim();
+  const holes=entered===''?0:p(entered);
+  if(!(len>0&&h>0&&Number.isFinite(gross)&&holes>=0&&holes<=gross+1e-8)){
+   errors.push('На стене «'+w.name+'» проверь размеры цоколя и площадь проёмов.');socleValid=false;socleAreas.push({id:w.id,area:NaN});continue;
+  }
+  if(entered===''&&openingsByWall.get(w.id).length)missingSocleOpenings++;
+  const area=Math.max(0,gross-holes);
+  socleArea+=area;socleOpeningArea+=holes;socleAreas.push({id:w.id,area});
+ }
+ let external=0,internal=0;const extHeights=[],intHeights=[];
+ for(const c of s.corners){if(!good(c.height)){errors.push('У угла укажи высоту.');continue}if(c.kind==='Внутренний'){internal+=p(c.height);intHeights.push(p(c.height))}else{external+=p(c.height);extHeights.push(p(c.height))}}
+ const facadeDimensionsReady=dimensionsReady&&extensionValid;
+ const areaReady=validWalls, panelLength=p(mat.panelLength),panelHeight=p(mat.panelHeight),panelArea=panelLength*panelHeight;
+ const panelReady=panelLength>=0.01&&panelHeight>=0.01&&panelLength<=20&&panelHeight<=20;
+ const soclePanelLength=p(mat.soclePanelLength),soclePanelHeight=p(mat.soclePanelHeight),soclePanelArea=soclePanelLength*soclePanelHeight;
+ const soclePanelReady=soclePanelArea>0&&soclePanelLength<=20&&soclePanelHeight<=20;
+ let panelMin=areaReady&&gableValid&&panelReady?Math.ceil((mainNet+gableArea)/panelArea-1e-10):null;
+ let panelRows=null,rowsTotal=null,panelsWithSpare=null,wallPanels=null,wallRowsTotal=null,gablePanels=null,gableRowsTotal=null;
+ const gableDetails=[];
+ if(areaReady&&panelReady){wallPanels=0;wallRowsTotal=0;for(const w of s.walls){const faceL=p(w.length)+2*extra;const rows=Math.ceil(p(w.height)/panelHeight-1e-10);wallRowsTotal+=rows;wallPanels+=Math.ceil(faceL/panelLength-1e-10)*rows}}
+ if(panelReady){gablePanels=0;gableRowsTotal=0;for(const g of s.gables){const w=p(g.width),h=p(g.height);if(!(w>0&&h>0&&w<=2000&&h<=150)){gableDetails.push({id:g.id,valid:false,rows:null,panels:null});gableValid=false;continue}
+ const rows=Math.ceil(h/panelHeight-1e-10);if(rows>3000){gableDetails.push({id:g.id,valid:false,rows:null,panels:null});gableValid=false;errors.push('У фронтона слишком много рядов. Проверь рабочую высоту панели.');continue}
+ let count=0;for(let row=0;row<rows;row++){const currentWidth=w*Math.max(0,1-row*panelHeight/h);count+=Math.ceil(currentWidth/panelLength-1e-10)}
+ gableDetails.push({id:g.id,valid:true,rows,panels:count,withSpare:count+(mat.sparePerRow?rows:0),area:w*h/2});gablePanels+=count;gableRowsTotal+=rows;}}
+ if(!gableValid)panelMin=null;
+ if(areaReady&&panelReady&&gableValid){panelRows=wallPanels+gablePanels;rowsTotal=wallRowsTotal+gableRowsTotal;panelsWithSpare=panelRows+(mat.sparePerRow?rowsTotal:0)}
+ const soclePanelMin=socleValid&&soclePanelReady&&s.socle.enabled&&missingSocleHeights===0?Math.ceil(socleArea/soclePanelArea-1e-10):null;
+ const step=p(mat.step),stock=p(mat.verticalStock),gstock=p(mat.guideStock);
+ const projectedLines=dimensionsReady&&Number.isFinite(step)&&step>0? s.walls.reduce((total,w)=>total+Math.max(1,Math.ceil((p(w.length)+2*extra)*100/step-1e-9))+1,0):Infinity;
+ const frameReady=facadeDimensionsReady&&step>=10&&step<=250&&stock>=0.5&&stock<=20&&gstock>=0.5&&gstock<=20&&projectedLines<=5000;
+ let verticalBars=null,verticalBarsPurchase=null,verticalTooLong=false;
+ const frameWalls=[], postGroups=[], trimGroups=[];
+ const verticalKerf=p(mat.verticalKerfMm??'4');
+ if(frameReady){
+  for(const w of s.walls){
+   const l=p(w.length)+2*extra,h=p(w.height),bays=Math.max(1,Math.ceil(l*100/step-1e-9));
+   const positions=Array.from({length:bays+1},(_,i)=>i===bays?l:i*l/bays);
+   const edgesOK=positions[0]===0&&positions.length>=2&&positions.at(-1)===l
+    &&positions.slice(1).every((x,i)=>x-positions[i]<=step/100+1e-8);
+   frameWalls.push({name:w.name,length:l,positions,edgesOK});
+   if(!edgesOK)warnings.push('Проверь шаг и опоры на обоих краях стены «'+w.name+'».');
+   verticalLines+=positions.length;verticalMeters+=positions.length*h;guideMeters+=l*2;
+   if(h>stock+1e-8)verticalTooLong=true;
+   postGroups.push(positions.map((_,i)=>({length:h,wall:w.name,where:'Стойка '+(i+1)})));
+  }
+ }
+ const posts=frameReady?profilePlan(postGroups,stock,verticalKerf):null;
+ if(posts?.bins){
+  verticalBarsPurchase=posts.bins.length;
+  const pooled=packProfileCuts(postGroups.flat(),stock,verticalKerf);
+  if(pooled.length<verticalBarsPurchase){
+   posts.pooled=pooled;
+  }
+  verticalBars=posts.pooled?.length??verticalBarsPurchase;
+ }
+ if(frameReady&&!profileKerfValid(verticalKerf))warnings.push('Пропил 60×27 должен быть от 0 до 20 мм.');
+ else if(posts&&!posts.bins&&!verticalTooLong)warnings.push('Стойка 60×27 не помещается в заготовку с учётом пропила.');
+ const guides=frameReady&&areaReady?planGuides(s.walls,openingsByWall,extra,gstock,p(mat.guideKerfMm??'4')):null;
+ // Дополнительные стойки для оконных 3D-откосов. Перемычки 27×28 учитываются отдельно.
+ let trimCount=0;
+ for(const w of s.walls){
+  const windows=openingsByWall.get(w.id).filter(o=>o.kind==='Окно');
+  windows.forEach((o,i)=>{
+   if(o.trim!=='3d')return;
+   trimCount++;
+   const wSide=p(o.width),h=p(o.height);
+   trimGroups.push(['верх','низ','слева','справа'].map((side,j)=>({
+    length:j<2?wSide:h,wall:w.name,where:'Окно '+(i+1)+' · 3D '+side,
+   })));
+  });
+ }
+ const trimPosts=frameReady&&areaReady&&trimCount?profilePlan(trimGroups,stock,verticalKerf):null;
+ const trimPostBars=trimCount?(trimPosts?.bins?.length??null):0;
+ if(trimPosts&&!trimPosts.bins)warnings.push('Деталь 3D-откоса 60×27 не помещается. Проверь длину заготовки и пропил.');
+ const totalVerticalBarsPurchase=verticalBarsPurchase!==null&&trimPostBars!==null?verticalBarsPurchase+trimPostBars:null;
+ const bracketsPerPost=p(mat.bracketsPerPost),dowelsPerBracket=p(mat.dowelsPerBracket),screwsPerBracket=mat.screwsPerBracket===''?NaN:p(mat.screwsPerBracket);
+ const bracketsValid=Number.isInteger(bracketsPerPost)&&bracketsPerPost>=0&&bracketsPerPost<=50;
+ const dowelsValid=Number.isInteger(dowelsPerBracket)&&dowelsPerBracket>=0&&dowelsPerBracket<=20;
+ const anyHeightDifferent=s.walls.some(w=>good(w.height)&&Math.abs(p(w.height)-3)>1e-6);
+ const brackets=frameReady&&bracketsValid&&(!anyHeightDifferent||mat.bracketsOnAnyHeight)?verticalLines*bracketsPerPost:null;
+ const dowels=brackets!==null&&dowelsValid?brackets*dowelsPerBracket:null;
+ const screwOK=Number.isInteger(screwsPerBracket)&&screwsPerBracket>=0&&screwsPerBracket<=30;
+ const bracketScrews=brackets!==null&&screwOK?brackets*screwsPerBracket:null;
+ if(!bracketsValid||!dowelsValid)warnings.push('Проверь количество подвесов и дюбелей на одну стойку.');
+ if(mat.screwsPerBracket!==''&&!screwOK)warnings.push('Проверь количество ПШ16 на подвес.');
+ // J-профили сверху и снизу, два на внутренний угол. Наружный угол — отдельно.
+ const jStock=p(mat.jStock),exStock=p(mat.externalStock),cHeight=p(mat.cornerPieceHeight);
+ const jReady=facadeDimensionsReady&&jStock>0&&jStock<=20;
+ let jHorizontal=0,jInternal=0,jBars=null,jBarsPurchase=null,jPlan=null;
+ if(jReady){
+  const jKerf=p(mat.jKerfMm??'4'),runs=[];
+  if(mat.jTopBottom)for(const w of s.walls){
+   const l=p(w.length)+2*extra;
+   jHorizontal+=2*l;
+   runs.push(['Верх стены','Низ стены'].map(where=>({length:l,wall:w.name,where})));
+  }
+  intHeights.forEach((h,i)=>{
+   jInternal+=2*h;
+   runs.push(['Первая сторона','Вторая сторона'].map(where=>({length:h,wall:'Внутренний угол '+(i+1),where})));
+  });
+  const count=runs.flat().reduce((n,run)=>n+Math.ceil(run.length/jStock),0);
+  if(!profileKerfValid(jKerf))jPlan={issue:'Укажи пропил J-профиля от 0 до 20 мм.'};
+  else if(count>25000)jPlan={issue:'Слишком много деталей J-профиля. Проверь длины и раздели замер на части.'};
+  else {
+   const groups=runs.map(group=>group.flatMap(run=>breakRun(run.length,jStock).map((length,i)=>({...run,length,where:run.where+' · деталь '+(i+1)}))));
+   jPlan=profilePlan(groups,jStock,jKerf);
+   if(!jPlan.bins)jPlan.issue='Деталь J-профиля не помещается с учётом пропила. Уточни длину заготовки или положение стыка.';
+   else {
+    jBarsPurchase=jPlan.bins.length;
+    const pooled=packProfileCuts(groups.flat(),jStock,jKerf);
+    if(pooled.length<jBarsPurchase)jPlan.pooled=pooled;
+    jBars=jPlan.pooled?.length??jBarsPurchase;
+   }
+  }
+ }
+ let externalBars=null,externalPieces=null;
+ if(mat.cornerStyle==='pieces'){if(cHeight>0&&cHeight<=10)externalPieces=extHeights.reduce((a,h)=>a+Math.ceil(h/cHeight-1e-10),0)}
+ else if(exStock>0&&exStock<=20)externalBars=extHeights.reduce((a,h)=>a+Math.ceil(h/exStock-1e-10),0);
+ if(dimensionsReady&&s.walls.length){
+  const highest=Math.max(...s.walls.map(w=>p(w.height)));
+  if(extHeights.some(h=>h>highest+1e-8))geometryChecks.push('Наружный угол выше самой высокой стены. Проверь высоту угла и участок, который он закрывает.');
+  if(s.walls.length===4&&!intHeights.length&&extHeights.length!==4)geometryChecks.push('Указано наружных углов: '+extHeights.length+'. Для прямоугольного дома обычно нужны четыре.');
+ }
+ if(missingSocleOpenings)geometryChecks.push('Укажи вычет проёмов в цоколе на стенах с окнами или дверями. Если в цоколе проёмов нет, введи 0.');
+ warnings.push(...geometryChecks);
+ if(s.socle.enabled&&missingSocleHeights>0)warnings.push(`У цоколя на ${missingSocleHeights} стенах высота не указана. Если там тоже есть цоколь, добавь размеры.`);
+ if(s.gables.length)warnings.push('Фронтоны посчитаны треугольными рядами. Каркас и раскрой по рисунку на фронтонах пока не учтены.');
+ if(s.openings.length&&!s.openings.every(o=>hasOpeningOffset(o)&&o.y!==''))warnings.push('Без положения окон нельзя точно рассчитать раскрой панелей и стойки у проёмов.');
+ if(trimCount)warnings.push('Проверь крепление 3D-откосов и дополнительные детали. В расчёте учтены профили 60×27 по четырём сторонам окна.');
+ if(!panelReady)warnings.push('Для расчёта панелей укажи рабочую длину и высоту.');
+ if(!frameReady)warnings.push('Для расчёта каркаса проверь шаг стоек (от 10 до 250 см), длины профилей и размеры дома.');
+ if(verticalTooLong)warnings.push('Высота стены больше длины стойки. Нужна схема соединения профилей.');
+ if(frameReady&&anyHeightDifferent&&!mat.bracketsOnAnyHeight)warnings.push('Для стен не 3 м подвесы и дюбели пока не рассчитаны. Уточни норму и отметь подтверждение в разделе материалов.');
+ if(mat.extensionOn&&extensionValid)warnings.push('Вынос учтён в длине направляющих и шаге стоек. Угловые крепления каркаса проверь с монтажником.');
+ if(s.corners.some(c=>c.kind==='Наружный')&&mat.cornerStyle==='pieces'){if(externalPieces===null)warnings.push('Укажи рабочую высоту угловой панели.');warnings.push('Обрезки угловых панелей не переносим автоматически: нужно сохранить рисунок и швы.')}
+ if(s.openings.some(o=>o.kind==='Дверь'&&o.trim==='3d'))warnings.push('Для объёмных откосов двери правило расхода профилей ещё нужно подтвердить.');
+ if(jReady||externalBars!==null)warnings.push('Планки рассчитаны без нахлёстов. Длины соединений уточни на объекте.');
+ if(!s.cornersChecked)warnings.push('Проверь углы: нужно указать все наружные и внутренние углы либо подтвердить, что их нет.');
+
+ const calculatedCut=calculateCut(s);
+ if(areaReady&&calculatedCut.positionIssue)fieldIssues.push({message:calculatedCut.issues[0],targets:[calculatedCut.positionIssue],forCut:true});
+ const cut=!areaReady&&['ready','estimate'].includes(calculatedCut.status)?{status:'invalid',issues:errors}:calculatedCut;
+ return {cut,fieldIssues,gross,openingTotal,mainNet,gableArea,socleArea,socleOpeningArea,missingSocleOpenings,geometryChecks,wallLength,faceLength,wallAreas,socleAreas,external,internal,dimensionsReady,facadeDimensionsReady,gableValid,socleValid,errors:[...new Set(errors)],warnings:[...new Set(warnings)],areaReady,panelReady,soclePanelReady,frameReady,panelMin,panelRows,rowsTotal,panelsWithSpare,wallPanels,wallRowsTotal,gablePanels,gableRowsTotal,gableDetails,soclePanelMin,verticalLines,verticalMeters,guideMeters,verticalBars,verticalBarsPurchase,verticalTooLong,step,stock,gstock,panelArea,trimCount,trimPostBars,totalVerticalBarsPurchase,frameWalls,guides,posts,trimPosts,jPlan,brackets,dowels,bracketScrews,jHorizontal,jInternal,jBars,jBarsPurchase,externalBars,externalPieces,extra,jReady};
+}
+function cutLabel(q, cut) {
+ if(q.type==='whole')return 'Цельная';
+ if(q.length!==cut.stock)return 'Отрезок';
+ return q.shaped?'На всю длину · вырез':'На всю длину · верхний ряд';
+}
+function notchText(q) {
+ return q.notches.map(n=>`X ${n.left}–${n.right}, Y ${n.bottom}–${n.top}`).join(' · ');
+}
+function cutPartDetail(q, cut) {
+ const height=q.height<Math.round(cut.rowHeight*1000)?` · высота ${q.height} мм`:'';
+ return `${q.start}–${q.end} мм от левого края стены${height}${q.shaped?`<span class="mount-detail">Вырез от края детали: ${notchText(q)} мм</span>`:''}`;
+}
+function stockTable(cut) {
+ return `<table class="cut-table mount-stock"><thead><tr><th scope="col">Панель</th><th scope="col">Отрезки и назначение</th><th scope="col">Остаток, мм</th></tr></thead><tbody>${
+  cut.bins.map((b,i)=>`<tr><td><strong>№${i+1}</strong>${b.parts[0].type!=='cut'?`<span class="mount-detail">${cutLabel(b.parts[0],cut)}</span>`:''}</td><td class="wrap">${b.parts.map((q,j)=>`<div><strong>${q.length} мм</strong> · ${esc(q.wall)}, ряд ${q.row}${j?' · из остатка':''}<span class="mount-detail">${cutPartDetail(q,cut)}</span></div>`).join('')}</td><td>${cut.stock-b.used}</td></tr>`).join('')
+ }</tbody></table>`;
+}
+const mountChoice={mode:'cut',panel:1,wallId:null,row:1};
+function mountMeters(mm){
+ return (mm/1000).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:3})+' м';
+}
+function mountTreatments(q,cut){
+ const notes=[];
+ if(q.shaped)notes.push('Фигурный вырез под проём');
+ if(q.height<Math.round(cut.rowHeight*1000))notes.push(`Подрезка по высоте до ${q.height} мм`);
+ return notes.length?`<span class="mount-meta">${notes.join(' · ')}</span>`:'';
+}
+function mountStockCard(cut,panel){
+ const bin=cut.bins[panel-1];
+ const rest=cut.stock-bin.used;
+ const kerf=bin.used-bin.parts.reduce((sum,q)=>sum+q.length,0);
+ const useful=rest===cut.minimum||rest>=cut.minimum+cut.cutKerf;
+ let start=0;
+ const rect=(size,type,label)=>{
+  const x=start;
+  start+=size;
+  return size?`<rect class="${type}" x="${x}" y="0" width="${size}" height="30"><title>${label}</title></rect>`:'';
+ };
+ const strip=bin.parts.map(q=>rect(q.length,'part',mountMeters(q.length))+rect(q.length===cut.stock?0:cut.cutKerf,'kerf','Пропил')).join('')+rect(rest,'leftover','Остаток');
+ return `<div class="mount-nav"><form class="mount-jump" id="mountJump">
+  <label for="mountPanelNumber">Номер панели</label><input id="mountPanelNumber" type="number" inputmode="numeric" min="1" max="${cut.panelCount}" step="1" value="${panel}" required>
+  <span class="mount-count">из ${cut.panelCount}</span><button type="submit" class="button small">Перейти</button></form>
+  <div class="mount-actions"><button type="button" class="button small" id="mountPrevious" data-action="mount-panel" data-panel="${panel-1}" ${panel<=1?'disabled':''}>Предыдущая</button>
+  <button type="button" class="button small" id="mountNext" data-action="mount-panel" data-panel="${panel+1}" ${panel>=cut.panelCount?'disabled':''}>Следующая</button></div></div>
+  <article class="mount-card"><h3 id="mountSelected" tabindex="-1">Панель №${panel} — ${mountMeters(cut.stock)}</h3>
+  ${bin.parts[0].type==='whole'?'<p>Установить целиком — поперечный рез не нужен.</p>':''}
+  <svg class="mount-strip" role="img" aria-label="Отрезки, пропилы и остаток панели №${panel}" viewBox="0 0 ${cut.stock} 30" preserveAspectRatio="none">${strip}</svg>
+  <div class="mount-legend" style="margin-top:9px"><span><i class="mount-swatch" aria-hidden="true"></i>Деталь</span>${kerf?'<span><i class="mount-swatch kerf" aria-hidden="true"></i>Пропил</span>':''}${rest?'<span><i class="mount-swatch leftover" aria-hidden="true"></i>Остаток</span>':''}</div>
+  <ol class="mount-list">${bin.parts.map(q=>`<li><strong class="mount-length">${mountMeters(q.length)}</strong> → ${esc(q.wall)}, ряд ${q.row}${mountTreatments(q,cut)}</li>`).join('')}</ol>
+  <div class="mount-foot"><span>На пропилы <strong>${kerf} мм</strong></span><span>Остаток <strong>${rest>=10?fmt(rest/10,1)+' см':rest+' мм'}</strong></span></div>
+  ${rest?`<p class="mount-meta">${useful?'По длине может подойти на замену короткой детали. Проверь торец и замок.':`Для самой короткой детали (${mountMeters(cut.minimum)}) с учётом реза не хватит длины.`}</p>`:''}
+  </article>`;
+}
+function mountRowDrawing(wall,row,marks){
+ const width=Math.max(280,Math.ceil(wall.length/14)), edge=20, height=62;
+ const x=n=>edge+n/wall.length*width;
+ const lanes=[];
+ const labels=row.parts.map(q=>{
+  const panel=marks.get(q),caption=mountMeters(q.length)+' · №'+panel;
+  const center=(x(q.start)+x(q.end))/2, half=caption.length*3.7;
+  const labelX=Math.max(half+6,Math.min(width+2*edge-half-6,center));
+  let lane=lanes.findIndex(end=>end+6<labelX-half);
+  if(lane===-1)lane=lanes.length;
+  lanes[lane]=labelX+half;
+  return {panel,caption,center,labelX,lane};
+ });
+ const top=30+Math.max(0,lanes.length-1)*19;
+ const diagramHeight=top+112;
+ const y=n=>top+height*(row.y1-n)/(row.y1-row.y0);
+ const pieces=row.parts.map((q,i)=>{
+  const {panel,caption,center,labelX,lane}=labels[i];
+  const label='Панель №'+panel+', деталь '+mountMeters(q.length), labelY=16+lane*19;
+  const px=x(q.start),span=x(q.end)-px;
+  return `<a href="#mountWork" data-action="mount-panel" data-panel="${panel}" aria-label="${label}"><title>${label}</title><rect class="part" x="${px}" y="${top}" width="${span}" height="${height}"/><line class="leader" x1="${labelX}" y1="${labelY+4}" x2="${center}" y2="${top}"/><text class="caption" x="${labelX}" y="${labelY}" text-anchor="middle">${caption}</text></a>`;
+ }).join('');
+ const openings=wall.openings.filter(o=>o.y<row.y1&&o.y+o.h>row.y0).map(o=>{
+  const px=x(o.x), span=x(o.x+o.w)-px, py=y(Math.min(row.y1,o.y+o.h));
+  const h=y(Math.max(row.y0,o.y))-py, kind=o.kind==='Дверь'?'Дверь':'Окно';
+  return `<rect class="opening" x="${px}" y="${py}" width="${span}" height="${h}"><title>${kind}</title></rect>${span>48&&h>=21?`<text x="${px+span/2}" y="${py+h/2+4}" text-anchor="middle">${kind}</text>`:''}`;
+ }).join('');
+ const joins=wall.seams.map(n=>`<line class="seam" x1="${x(n)}" x2="${x(n)}" y1="${top-4}" y2="${top+height+9}"/><text x="${x(n)}" y="${top+height+23}" text-anchor="middle">H</text>`).join('');
+ return `<div class="mount-scroll" tabindex="0" aria-label="Схема ряда ${row.row} с горизонтальной прокруткой"><svg class="mount-drawing" width="${width+2*edge}" height="${diagramHeight}" viewBox="0 0 ${width+2*edge} ${diagramHeight}" role="group" aria-label="${esc(wall.name)}, ряд ${row.row}">
+  ${pieces}${openings}${joins}
+  <line class="edge" x1="${edge}" x2="${edge}" y1="${top-4}" y2="${top+height+9}"/>
+  <line class="edge" x1="${x(wall.length)}" x2="${x(wall.length)}" y1="${top-4}" y2="${top+height+9}"/>
+  <text x="${edge}" y="${top+height+40}">Левый край</text><text x="${x(wall.length)}" y="${top+height+40}" text-anchor="end">Правый край</text>
+ </svg></div>`;
+}
+function mountRowCard(cut,wall,row){
+ const marks=new Map();
+ cut.bins.forEach((b,i)=>b.parts.forEach(q=>marks.set(q,i+1)));
+ const gaps=wall.openings.filter(o=>o.y<=row.y0&&o.y+o.h>=row.y1);
+ const steps=[...row.parts.map(q=>({start:q.start,part:q})),...gaps.map(o=>({start:o.x,gap:o}))].sort((a,b)=>a.start-b.start);
+ return `<div class="mount-selects">
+  <div class="field"><label for="mountWall">Стена</label><select id="mountWall">${cut.wallCuts.map((w,i)=>`<option value="${i}" ${w===wall?'selected':''}>${esc(w.name)}</option>`).join('')}</select></div>
+  <div class="field"><label for="mountRow">Ряд снизу</label><select id="mountRow">${wall.rowPlans.map(r=>`<option value="${r.row}" ${r===row?'selected':''}>${r.row}</option>`).join('')}</select></div>
+ </div>
+ <h3 id="mountSelected" tabindex="-1">${esc(wall.name)} · ряд ${row.row}</h3>
+ <div class="mount-legend"><span><i class="mount-swatch" aria-hidden="true"></i>Деталь</span><span><i class="mount-swatch gap" aria-hidden="true"></i>Проём</span><span><i class="mount-swatch seam" aria-hidden="true"></i>H-стык</span></div>
+ ${mountRowDrawing(wall,row,marks)}
+ <p class="mount-order-label" id="mountOrder">Установка слева направо</p>
+ <ol class="mount-list" aria-labelledby="mountOrder">${steps.map(({part:q,gap},i)=>{
+  if(gap)return `<li>${gap.kind==='Дверь'?'Пропусти дверной проём':'Пропусти оконный проём'} · ${mountMeters(gap.w)}</li>`;
+  const panel=marks.get(q);
+  const previous=steps[i-1]?.gap;
+  const position=q.start===0?'от левого края':previous?(previous.kind==='Дверь'?'справа от двери':'справа от окна'):'следом';
+  return `<li><button type="button" class="mount-reference" data-action="mount-panel" data-panel="${panel}">Панель №${panel}</button> → <strong class="mount-length">${mountMeters(q.length)}</strong> · установи ${position}${mountTreatments(q,cut)}</li>`;
+ }).join('')}</ol>`;
+}
+function renderMountWork(cut,focusId){
+ const work=$('#mountWork');
+ if(!work||cut.status!=='ready')return;
+ const wall=cut.wallCuts.find(w=>w.id===mountChoice.wallId)||cut.wallCuts[0];
+ mountChoice.wallId=wall.id;
+ mountChoice.row=Math.max(1,Math.min(mountChoice.row,wall.rowPlans.length));
+ mountChoice.panel=Math.max(1,Math.min(mountChoice.panel,cut.panelCount));
+ const cutting=mountChoice.mode==='cut';
+ work.innerHTML=`<div class="mount-tabs" role="group" aria-label="Режим карты">
+ <button type="button" id="mountCutMode" class="button small" data-action="mount-mode" data-mode="cut" aria-pressed="${cutting}">Как резать</button>
+ <button type="button" id="mountRowMode" class="button small" data-action="mount-mode" data-mode="row" aria-pressed="${!cutting}">Куда ставить</button></div>
+ ${cutting?mountStockCard(cut,mountChoice.panel):mountRowCard(cut,wall,wall.rowPlans[mountChoice.row-1])}`;
+ if(focusId){
+  const target=document.getElementById(focusId);
+  (target&&!target.disabled?target:$('#mountSelected'))?.focus({preventScroll:true});
+ }
+}
+function renderMount(cut){
+ const body=$('#mountBody');
+ if(!body)return;
+ if(cut.status!=='ready'){
+  body.innerHTML=`<p class="mount-status">${esc(cut.issues.join(' '))}</p>`;
+  return;
+ }
+ const technicalOpen=$('#mountTechnical')?.open;
+ const counts=[
+  ['Панели основных стен с резервом',cut.withReserve,'mount-total'],
+  ['Целых без резки',cut.wholePanels,''],
+  ['На всю длину с вырезами',cut.notchedFull,''],
+  ['На всю длину с подрезкой по высоте',cut.topFull,''],
+  ['На короткие детали',cut.panelCount-cut.wholePanels-cut.notchedFull-cut.topFull,''],
+  ['В резерве',cut.reserve,'mount-reserve'],
+ ];
+ body.innerHTML=`<div class="mount-top"><p class="mount-status"><strong>Предварительная карта.</strong> Перед нарезкой сверь зазоры и места стыков на объекте.</p>
+ <div class="mount-actions"><button type="button" class="button small" data-action="print">Печать / PDF</button><button type="button" class="button small" data-action="cut-csv">Скачать CSV</button></div></div>
+ <dl class="mount-counts">${counts.map(([label,n,style])=>`<div class="${style}"><dt>${label}</dt><dd>${fmt(n,0)}</dd></div>`).join('')}</dl>
+ ${cut.onlyWalls?'<p class="mount-status">Карта для основных стен. Цоколь и фронтоны считаются отдельно.</p>':''}
+ <div id="mountWork"></div>
+ <details class="fold" id="mountTechnical" ${technicalOpen?'open':''}><summary>Все детали и координаты</summary>
+ <div id="mountTechnicalBody" class="fold-inner cut-table-wrap">${technicalOpen?stockTable(cut):''}</div></details>`;
+ renderMountWork(cut);
+}
+function cutSummary(r,stat,num) {
+ const cut=r.cut;
+ if(!r.areaReady||!r.panelReady)return `<div class="note">${!r.areaReady?(hasMeasurement(state)?facadePrompt(r)+', чтобы получить раскрой.':'Для расчёта сначала заполни стены и проёмы.'):'Введи рабочие размеры панели.'}</div>`;
+ if(cut.status==='estimate')return `<div class="cut-check"><strong>Панели с рисунком и замками</strong>${stat('Ориентир полными рядами',num(r.wallPanels))}<div class="fine">${esc(cut.issues.join(' '))}</div><div class="button-bar"><button type="button" class="button small" data-action="cut-settings">Настройки</button></div></div>`;
+ if(cut.status!=='ready'){
+  const i=r.fieldIssues.findIndex(issue=>issue.forCut);
+  return `<div class="cut-check bad"><strong>Проверь исходные размеры для раскроя</strong><div class="fine">${esc(cut.issues.join(' '))}${i<0?'':` <button type="button" class="error-link" data-action="show-input-error" data-issue="${i}">К полю</button>`}</div></div>${stat('Ориентир рядами без учёта H-стыков',num(r.wallPanels))}`;
+ }
+ const manual=cut.wallCuts.some(w=>w.mode==='manual');
+ return `<div class="cut-check good">
+  <div class="cut-order"><strong>Панели основных стен с резервом</strong><span class="main-number">${num(cut.withReserve)}</span></div>
+  <p class="cut-note">${num(cut.panelCount)} в раскрой · ${num(cut.reserve)} в резерв.</p>
+  <div class="button-bar"><button type="button" class="button primary small" data-action="open-map">Карта монтажника</button><button type="button" class="button small" data-action="cut-settings">Настройки</button></div>
+ </div>
+ <details class="result-detail" id="cutNotes" data-cut-detail><summary>Подробности раскроя</summary>
+  ${stat('Целых без резки',num(cut.wholePanels))}
+  ${stat('На всю длину с вырезами',num(cut.notchedFull))}
+  ${stat('На всю длину с подрезкой по высоте',num(cut.topFull))}
+  ${stat('Деталей из остатков',num(cut.reusedParts))}
+  ${stat('H-профили',num(cut.hBars))}
+  ${stat('Самая короткая деталь',cut.minimum+' мм')}
+  ${cut.panelCount>r.wallPanels?stat('Ориентир рядами без учёта H-стыков',num(r.wallPanels)):''}
+  <p class="fine">${manual?'Есть ручные H-стыки.':cut.preferWhole?'Автоподбор под цельные панели.':'Автоподбор с минимумом стыков.'} ${state.cut.crossWalls?'Остатки переходят между стенами.':'Остатки используются по своей стене.'}</p>
+  ${cut.crossCount<cut.perWallCount?'<p class="fine">'+cut.perWallCount+' по стенам или '+cut.crossCount+' с переносом остатков.</p>':''}
+  <ul class="fine">${cut.notes.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>
+ </details>
+ ${state.material.sparePerRow?stat('Старое правило с запасом',num(r.panelsWithSpare)):''}`;
+}
+function frameRows(r){
+ const qty=n=>Number.isFinite(n)?fmt(n,0)+' шт.':'Уточнить';
+ const g=r.guides;
+ return [
+  ['Шаг стоек',fmt(r.step)+' см'],
+  ['Стойки 60×27',qty(r.verticalBarsPurchase)],
+  ['В том числе краевые позиции',String(r.frameWalls.length*2)],
+  ...(r.verticalBars!==r.verticalBarsPurchase?[['Стойки с общим раскроем',qty(r.verticalBars)]]:[]),
+  ...(r.trimCount?[['60×27 на 3D-откосы',qty(r.trimPostBars)],['Всего 60×27',qty(r.totalVerticalBarsPurchase)]]:[]),
+  ...(g&&!g.issue?[
+   ['27×28 по верху и низу стен',qty(g.wallBars)+' · '+fmt(r.guideMeters,3)+' м'],
+   ['Перемычки окон',qty(g.windowCount)+' · '+fmt(g.windowMeters,3)+' м'],
+   ['Заготовки 27×28 на окна отдельно',qty(g.windowBars)],
+   ...(g.total<g.separate?[['27×28 без общих остатков',qty(g.separate)]]:[]),
+   ['Всего заготовок 27×28',qty(g.total)],
+  ]:[['Направляющие 27×28',g?.issue||'Проверь размеры проёмов.']]),
+  ['Подвесы',qty(r.brackets)],
+  ['Распорные дюбели',qty(r.dowels)],
+  ...(r.bracketScrews!==null?[['ПШ16 на подвесы',qty(r.bracketScrews)]]:[]),
+ ];
+}
+function profileMaps(r){
+ return [
+  ['postPlan','Стойки 60×27 по стенам',r.posts],
+  ['postPooling','Стойки 60×27 с общим раскроем',r.posts,r.posts?.pooled],
+  ['trimPlan','Профили 60×27 для 3D-откосов',r.trimPosts],
+  ['guidePlan','Направляющие 27×28',r.guides],
+  ['jProfilePlan','J-профили',r.jPlan],
+  ['jProfilePooling','J-профили с общим раскроем',r.jPlan,r.jPlan?.pooled],
+ ].flatMap(([id,title,plan,alternate])=>{
+  const bins=id.endsWith('Pooling')?alternate:plan?.bins;
+  return bins?.length?[{id,title,stock:plan.stock,kerfMm:plan.kerfMm,bins}]:[];
+ });
+}
+function profileDisclosures(r,which){
+ return profileMaps(r).filter(q=>q.id.startsWith('jProfile')===(which==='j')).map(q=>
+  `<details class="result-detail" id="${q.id}" data-cut-detail><summary>${q.title} · карта резов</summary><div id="${q.id}Body" class="cut-table-wrap"></div></details>`
+ ).join('');
+}
+function profileCutTable(plan){
+ return `<p class="fine">Заготовка ${fmt(plan.stock,3)} м · пропил ${plan.kerfMm} мм</p><table class="cut-table"><thead><tr><th scope="col">№</th><th scope="col">Назначение деталей</th><th scope="col">Пропил</th><th scope="col">Остаток</th></tr></thead><tbody>${
+  plan.bins.map((bin,i)=>{
+   const lengths=bin.parts.reduce((sum,p)=>sum+p.length,0);
+   return `<tr><td>${i+1}</td><td class="wrap">${bin.parts.map(part=>`${fmt(part.length,3)} м · ${esc(part.wall)} · ${esc(part.where)}`).join('<br>')}</td><td>${fmt(Math.max(0,bin.used-lengths)*1000,1)} мм</td><td>${fmt(Math.max(0,plan.stock-bin.used)*1000,1)} мм</td></tr>`;
+  }).join('')
+ }</tbody></table>`;
+}
+function frameSummary(r,stat,num){
+ if(!r.frameReady)return `<div class="note">Каркас появится после ввода размеров стен, шага и длин профилей.</div>`;
+ const g=r.guides;
+ return `${stat(r.totalVerticalBarsPurchase===null&&r.verticalBarsPurchase!==null?'Основные стойки 60×27':'Стойки 60×27',num(r.totalVerticalBarsPurchase??r.verticalBarsPurchase))}
+ ${stat('Направляющие 27×28',num(g?.total))}
+ ${g?.issue?`<p class="note">${esc(g.issue)}</p>`:''}
+ <details class="result-detail" id="frameDetails" data-cut-detail><summary>Ведомость каркаса</summary>
+ ${frameRows(r).map(([label,value])=>stat(esc(label),esc(value))).join('')}
+ <p class="fine">В сетке каждой стены есть обе крайние стойки. Привязку к пазовому углу проверь на объекте.</p>
+ ${profileDisclosures(r,'frame')}
+ </details>`;
+}
+function hasMeasurement(s){
+ return s.walls.some(w=>String(w.length).trim()||String(w.height).trim())||s.openings.length||s.gables.length||s.socle.enabled;
+}
+function facadePrompt(r){
+ return !r.dimensionsReady?'Заполни размеры стен':!r.facadeDimensionsReady?'Проверь вынос фасада':'Проверь проёмы';
+}
+function issueRow(target){
+ return $(`[data-model="${target.model}"][data-id="${CSS.escape(target.id)}"]`);
+}
+function syncFieldIssues(r){
+ for(const input of document.querySelectorAll('[data-invalid-measure]')){
+  input.removeAttribute('aria-invalid');
+  input.removeAttribute('data-invalid-measure');
+ }
+ for(const note of document.querySelectorAll('[data-field-note]:not([hidden])')){
+  note.hidden=true;note.textContent='';
+ }
+ if(!hasMeasurement(state))return;
+ const rowMessages=new Map();
+ for(const issue of r.fieldIssues)for(const target of issue.targets){
+  const row=issueRow(target);
+  if(!row)continue;
+  const input=row.querySelector(`[data-key="${target.key}"]`);
+  if(input){input.setAttribute('aria-invalid','true');input.setAttribute('data-invalid-measure','');}
+  if(!rowMessages.has(row))rowMessages.set(row,new Set());
+  rowMessages.get(row).add(issue.message);
+ }
+ for(const [row,messages] of rowMessages){
+  const note=row.querySelector('[data-field-note]');
+  if(note){note.textContent=[...messages].join(' ');note.hidden=false;}
+ }
+}
+function fieldErrorList(r){
+ const items=r.errors.map(message=>{
+  const index=r.fieldIssues.findIndex(issue=>issue.message===message);
+  return `<div class="error">${esc(message)}${index<0?'':` <button type="button" class="error-link" data-action="show-input-error" data-issue="${index}">К полю</button>`}</div>`;
+ });
+ const more=items.slice(6);
+ return `<div class="issues">${items.slice(0,6).join('')}${more.length?`<details><summary>Ещё ${more.length} замечаний</summary><div class="issues">${more.join('')}</div></details>`:''}</div>`;
+}
+function purchaseChecks(){
+ return state.cut.method==='pattern'
+  ?'Перед закупкой проверь замки, совпадение рисунка, обрамление двери, монтажные зазоры и крепление 3D-откосов.'
+  :'Перед закупкой проверь опоры под H-стыками, обрамление двери, монтажные зазоры и крепление 3D-откосов.';
+}
+function extraPanelRows(r){
+ const rows=[];
+ if(state.gables.length)rows.push(['Панели фронтонов',r.gableValid&&r.gablePanels!==null
+  ?`${fmt(r.gablePanels,0)} шт. · ориентир по рядам, без резерва. Для закупки нужен раскрой.`
+  :'Проверь размеры фронтонов и панелей.']);
+ if(state.socle.enabled)rows.push(['Панели цоколя',r.soclePanelMin!==null
+  ?`${fmt(r.soclePanelMin,0)} шт. · теоретический минимум по площади. Для закупки нужен раскрой рядов с учётом замков и рисунка.`
+  :'Проверь размеры цоколя, вычеты и рабочие размеры панели.']);
+ return rows;
+}
+function summaryHtml(r){
+ const area=r.areaReady, started=hasMeasurement(state);
+ const errorPart=started&&r.errors.length?fieldErrorList(r):'';
+ const notes=r.warnings.filter(x=>!(x.startsWith('Для расчёта панелей')||x.startsWith('Для расчёта каркаса')));
+ const stat=(label,value)=>`<div class="stat-line"><span class="label">${label}</span><span class="value">${value}</span></div>`;
+ const num=(x,suffix=' шт.')=>x===null||x===undefined?'—':fmt(x,0)+suffix;
+ return `<div class="big-area"><div class="label">Площадь основного фасада</div>${area?`<div class="value">${fmt(r.mainNet)} м²</div>`:`<div class="placeholder">${facadePrompt(r)}</div>`}</div>
+ ${errorPart}
+ <details class="result-detail" id="areaDetails" data-cut-detail><summary>Как посчитана площадь</summary>
+ ${stat('Все стены до вычета окон',r.facadeDimensionsReady?fmt(r.gross)+' м²':'—')}
+ ${stat('Окна и двери',area?'− '+fmt(r.openingTotal)+' м²':'—')}
+ ${state.material.extensionOn?stat('Вынос с каждого края',fmt(r.extra*100)+' см'):''}
+ ${state.gables.length?stat('Фронтоны',r.gableValid?fmt(r.gableArea)+' м²':'—'):''}
+ ${state.socle.enabled?stat('Цоколь, отдельно',r.socleValid?fmt(r.socleArea)+' м²'+(r.missingSocleOpenings?' (предварительно)':''):'—'):''}
+ ${state.gables.length?stat('<b>Фасад с фронтонами</b>',r.areaReady&&r.gableValid?fmt(r.mainNet+r.gableArea)+' м²':'—'):''}
+ </details>
+  <div class="result-heading">Основные стены</div>
+  ${cutSummary(r,stat,num)}
+ ${extraPanelRows(r).map(([label,detail])=>`<div class="result-heading">${label}</div><div class="warning">${esc(detail)}</div>`).join('')}
+ <div class="result-heading">Каркас стен</div>
+ ${frameSummary(r,stat,num)}
+ <div class="result-heading">J-профили и наружные углы</div>
+ ${r.jPlan?.issue?`<p class="note">${esc(r.jPlan.issue)}</p>`:r.jReady?`${stat('J-профили · к закупке',num(r.jBarsPurchase))}${r.jBars!==r.jBarsPurchase?stat('J-профили с общим раскроем',num(r.jBars)):''}<details class="result-detail" id="jDetails" data-cut-detail><summary>Длины и раскрой J-профилей</summary>${stat('По верху и низу',fmt(r.jHorizontal)+' м')}${stat('На внутренние углы',fmt(r.jInternal)+' м')}${profileDisclosures(r,'j')}</details>`:`<div class="note">${r.facadeDimensionsReady?'Укажи длину J-профиля.':'Планки рассчитаются после проверки размеров стен и выноса.'}</div>`}
+ ${r.external>0?(state.material.cornerStyle==='pieces'?stat('Наружные угловые панели',num(r.externalPieces)):stat('Наружный пазовый угол',num(r.externalBars))):''}
+ ${!state.cornersChecked?`<div class="warning" style="margin-top:12px"><strong>Углы не проверены.</strong> <a href="#extra">Укажи углы</a> или подтверди, что их нет. До этого комплектность заказа неизвестна.</div>`:''}
+ ${notes.length?`<details style="margin-top:14px"><summary style="color:#7a530f;cursor:pointer;font-weight:750;font-size:12px">Что ещё проверить (${notes.length})</summary><div class="issues">${notes.map(x=>`<div class="warning">${esc(x)}</div>`).join('')}</div></details>`:''}
+ <div class="result-actions"><button class="button primary" data-action="copy">Скопировать</button><button class="button" data-action="print">Печать</button></div>
+ <div class="fine" style="margin-top:10px">${purchaseChecks()}</div>`}
+function updateWallLabels(r){for(const option of document.querySelectorAll('select[data-key="wallId"] option')){if(option.value){const wall=state.walls.find(w=>w.id===option.value);if(wall)option.textContent=wall.name}}for(const w of state.walls){const el=document.querySelector(`[data-socle-name="${CSS.escape(w.id)}"]`);if(el)el.textContent=w.name}for(const w of state.walls){const el=document.querySelector(`[data-wall-result="${CSS.escape(w.id)}"]`);if(!el)continue;const a=r.wallAreas.find(x=>x.id===w.id);if(!a||!a.valid||!Number.isFinite(a.area)){el.textContent='—';el.classList.add('empty')}else{el.textContent=`${fmt(a.area)} м²`;el.classList.remove('empty')}}for(const g of state.gables){const el=document.querySelector(`[data-gable-result="${CSS.escape(g.id)}"]`);if(el)el.textContent=good(g.width)&&good(g.height)?`${fmt(p(g.width)*p(g.height)/2)} м²`:'—'}for(const w of state.walls){const el=document.querySelector(`[data-socle-result="${CSS.escape(w.id)}"]`);if(!el)continue;const row=r.socleAreas.find(x=>x.id===w.id);el.textContent=row&&Number.isFinite(row.area)&&row.area>0?`${fmt(row.area)} м²`:'—'}}
+let lastResult;
+function renderSummary(){
+ const r=calculate();
+ lastResult=r;
+ const opened=[...document.querySelectorAll('#summary details[data-cut-detail][open]')].map(x=>x.id);
+ $('#summary').innerHTML=summaryHtml(r);
+ for(const id of opened){
+  const el=document.getElementById(id);
+  if(el)el.open=true;
+ }
+ const mobile=$('#mobileTotal'),mobileValue=$('#mobileResultValue'),mobileLabel=$('#mobileResultLabel');
+ if(mobile&&mobileValue&&mobileLabel){
+  mobileValue.textContent=r.areaReady?fmt(r.mainNet)+' м²':'— м²';
+  mobileLabel.textContent=r.areaReady?'Чистая площадь фасада':facadePrompt(r);
+  mobile.classList.toggle('is-invalid',!r.areaReady&&!!hasMeasurement(state)&&r.errors.length>0);
+ }
+ updateWallLabels(r);
+ syncFieldIssues(r);
+ renderMount(r.cut);
+ if($('#schematics')?.open){
+  const box=$('#schematicsBody');
+  if(box)box.innerHTML=drawWallSchemas();
+ }
+}
+function summaryText(r){const lines=['ЗАМЕР ФАСАДА',...(r.errors.length||!state.cornersChecked?['ТРЕБУЕТ ПРОВЕРКИ: есть ошибки или не проверены углы']:[]),`Объект: ${state.project.name||'Не указан'}`,state.project.address?`Адрес: ${state.project.address}`:'','', 'СТЕНЫ'];
+ for(const w of state.walls){const row=r.wallAreas.find(x=>x.id===w.id);lines.push(`${w.name}: ${w.length||'—'} × ${w.height||'—'} м${row?.valid?' → '+fmt(row.area)+' м²':''}`)}
+ lines.push('',`Основной фасад: ${r.areaReady?fmt(r.mainNet)+' м²':'ТРЕБУЕТ ПРОВЕРКИ'}`);
+ if(state.material.extensionOn)lines.push(`Вынос с каждой стороны: ${fmt(r.extra*100)} см`);
+ if(state.gables.length)lines.push(`Фронтоны: ${fmt(r.gableArea)} м²`);
+ if(state.socle.enabled)lines.push(`Цоколь: ${r.socleValid?fmt(r.socleArea)+' м²':'Проверить'}${r.missingSocleOpenings?' (проверь проёмы)':''}`);
+  if(r.cut.status==='ready')lines.push('','РАСКРОЙ ОСНОВНЫХ СТЕН (ПРЕДВАРИТЕЛЬНО)',`Панелей по раскрою: ${r.cut.panelCount} шт.`, `Целых без резки: ${r.cut.wholePanels} шт.`, `На всю длину с вырезами: ${r.cut.notchedFull} шт.`, `На всю длину с подрезкой по высоте: ${r.cut.topFull} шт.`, `Деталей из остатков: ${r.cut.reusedParts} шт.`, `Резерв ${fmt(r.cut.reservePct,1)}%: ${r.cut.reserve} шт.`,`Панели основных стен с резервом: ${r.cut.withReserve} шт.`,`H-планки: ${r.cut.hBars} шт.`,...r.cut.wallCuts.map(w=>`${w.name}: ${w.panels} панелей; H = ${w.seams.map(z=>fmt(z/1000)).join('; ')||'нет'} м${w.mode==='auto'?' (авто)':''}`),'Только предварительный раскрой. Согласовать H, крепление и планки проёмов до заказа.');
+  else lines.push('',r.cut.status==='estimate'?'ОРИЕНТИР ПО РЯДАМ':'РАСКРОЙ НЕ ГОТОВ',...(r.cut.issues||[]));
+ lines.push('','ПАНЕЛИ',`Рабочая панель: ${state.material.panelLength||'—'} × ${state.material.panelHeight||'—'} м`,`Ориентир полными рядами для стен${state.cut.method==='pattern'?'':' без учёта H-стыков'}: ${r.wallPanels??'—'} шт.`,`Добавка по 1 на ряд: ${state.material.sparePerRow?(r.rowsTotal??'—')+' шт.':'выключена'}`,`Старый метод без раскроя: ${r.panelsWithSpare??'—'} шт. (НЕ ЗАКАЗ)`,`Нижний ориентир по площади: ${r.panelMin??'—'} шт.`);
+ for(const [label,detail] of extraPanelRows(r))lines.push(`${label}: ${detail}`);
+ if(r.gableDetails.length>1)lines.push(...r.gableDetails.map((g,i)=>`Фронтон ${i+1}: ${g.panels===null?'проверь размеры':`${g.panels} шт. · рядов ${g.rows}`}`));
+ lines.push('','КАРКАС',...(r.frameReady?frameRows(r).map(([label,value])=>label+': '+value):['Проверь размеры стен и настройки каркаса.']));
+ lines.push('','ПЛАНКИ',`J-профиль, к закупке: ${r.jPlan?.issue||(r.jBarsPurchase??'—')+' шт.'}`,`J-профиль с обрезками: ${r.jBars??'—'} шт.`,state.material.cornerStyle==='pieces'?`Наружные угловые панели: ${r.externalPieces??'—'} шт.`:`Наружные пазовые углы: ${r.externalBars??'—'} шт.`);
+ lines.push('',state.cornersChecked?'УГЛЫ: проверены':'УГЛЫ: не проверены — проверить до закупки');if(state.project.note)lines.push('','ЗАМЕТКИ',state.project.note);
+ if(r.geometryChecks.length)lines.push('','ПРОВЕРЬ ЗАМЕР',...r.geometryChecks);if(r.errors.length)lines.push('','ОШИБКИ',...r.errors);lines.push('','ВАЖНО',purchaseChecks());return lines.join('\n')}
+
+function createPrint(r){const t=s=>esc(s||'—');const tr=(a,b)=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`;
+ $('#printSheet').innerHTML=`<h1>Замер фасада</h1><div class="muted">BAZIS · ${new Date().toLocaleDateString('ru-RU')}</div><div style="margin:10px 0">Объект: <strong>${t(state.project.name)}</strong>${state.project.address?' · '+t(state.project.address):''}</div>
+ ${r.errors.length||!state.cornersChecked?`<div class="print-alert"><b>Расчёт требует проверки:</b> ${r.errors.map(esc).join('; ')}${!state.cornersChecked?' Углы не проверены.':''}</div>`:''}
+ ${r.geometryChecks.length?`<div class="print-alert">${r.geometryChecks.map(esc).join(' ')}</div>`:''}
+ <h2>Стены</h2><table><thead><tr><th>Стена</th><th>Размеры по стене</th><th>Площадь облицовки</th></tr></thead><tbody>${state.walls.map(w=>{const a=r.wallAreas.find(x=>x.id===w.id);return `<tr><td>${t(w.name)}</td><td>${t(w.length)} × ${t(w.height)} м</td><td>${a?.valid?fmt(a.area)+' м²':'Проверить'}</td></tr>`}).join('')}</tbody></table>
+ <h2>Проёмы</h2>${state.openings.length?`<table><thead><tr><th>Что</th><th>Стена</th><th>Размеры / положение</th></tr></thead><tbody>${state.openings.map(o=>`<tr><td>${t(o.kind)}</td><td>${t(wallName(o.wallId))}</td><td>${t(o.width)} × ${t(o.height)} м${o.trim==='3d'?' · объёмные 3D-откосы':''}${openingPositionText(o)}</td></tr>`).join('')}</tbody></table>`:'Не указаны.'}
+ <h2>Площади</h2><table>${state.material.extensionOn?tr('Вынос с каждой стороны',fmt(r.extra*100)+' см'):''}${tr('Стены без вычета проёмов',r.facadeDimensionsReady?fmt(r.gross)+' м²':'Проверить размеры и вынос')}${tr('Окна и двери',r.areaReady?'− '+fmt(r.openingTotal)+' м²':'Проверить')}${tr('Чистая площадь фасада',r.areaReady?fmt(r.mainNet)+' м²':'Проверить')}${state.gables.length?tr('Фронтоны',fmt(r.gableArea)+' м²'):''}${state.socle.enabled?tr('Цоколь с введёнными вычетами',r.socleValid?fmt(r.socleArea)+' м²':'Проверить'):''}</table>
+  <h2>Панели и проверка раскроя</h2><table>${tr('Материал',state.material.name||'Не указан')}${tr('Рабочие размеры',t(state.material.panelLength)+' × '+t(state.material.panelHeight)+' м')}${r.cut.status==='ready'?`${tr('По раскрою основных стен',r.cut.panelCount+' шт. (предварительно)')}${tr('Целых без резки',r.cut.wholePanels+' шт.')}${tr('На всю длину с вырезами',r.cut.notchedFull+' шт.')}${tr('На всю длину с подрезкой по высоте',r.cut.topFull+' шт.')}${tr('Деталей из остатков',r.cut.reusedParts+' шт.')}${tr('Резерв '+fmt(r.cut.reservePct)+'%',r.cut.reserve+' шт.')}${tr('Панели основных стен с резервом',r.cut.withReserve+' шт. (предварительно)')}${tr('H-планки',r.cut.hBars+' шт.')}`:tr(r.cut.status==='estimate'?'Панели с рисунком и замками':'Раскрой не готов',(r.cut.issues||[]).join(' '))}${tr(state.cut.method==='pattern'?'Ориентир полными рядами для стен':'Ориентир рядами для стен без учёта H-стыков',r.wallPanels===null?'—':r.wallPanels+' шт.')}${tr('По старому правилу +1 на ряд',r.panelsWithSpare===null?'—':r.panelsWithSpare+' шт.')}${tr('Минимум по площади, не заказ',r.panelMin===null?'—':r.panelMin+' шт.')}${extraPanelRows(r).map(([label,detail])=>tr(label,detail)).join('')}</table>
+  ${r.cut.status==='ready'?`<h2>Линии H и панели по стенам</h2><table>${r.cut.wallCuts.map(w=>tr(w.name,`${w.rows} рядов · ${w.whole} цельных · H ${w.seams.length?w.seams.join(' / ')+' мм':'не требуется'}`)).join('')}</table><h2>Карта монтажника</h2><p>Ряды снизу. Положение детали отсчитывается от левого края облицовки. Вырез: X от левого края детали, Y от нижнего. Перед нарезкой проверь зазоры и опоры H.</p>${stockTable(r.cut)}`:''}
+ <h2>Каркас</h2><table>${r.frameReady?frameRows(r).map(([label,value])=>tr(label,value)).join(''):tr('Каркас','Уточнить размеры стен и настройки профилей')}</table>
+ ${profileMaps(r).filter(q=>$('#'+q.id)?.open||(q.id==='guidePlan'&&r.guides.total<r.guides.separate)).map(q=>`<h2>${q.id==='guidePlan'?'Карта раскроя направляющих 27×28':q.title+' · карта резов'}</h2>${profileCutTable(q)}`).join('')}
+ <h2>Планки и углы</h2><table>${tr('J-профиль, к закупке',r.jPlan?.issue||(r.jBarsPurchase===null?'—':r.jBarsPurchase+' шт.'))}${tr('J-профиль с обрезками',r.jBars===null?'—':r.jBars+' шт. ≈')}${tr('Наружные углы',state.material.cornerStyle==='pieces'?(r.externalPieces===null?'—':r.externalPieces+' шт. панелей'):(r.externalBars===null?'—':r.externalBars+' шт. пазовых'))}</table>
+ ${state.corners.length?`<h2>Углы</h2><table>${tr('Наружные',fmt(r.external)+' м')}${tr('Внутренние',fmt(r.internal)+' м')}</table>`:''}
+ ${state.project.note?`<h2>Заметки</h2><div>${esc(state.project.note).replace(/\n/g,'<br>')}</div>`:''}
+ <div class="print-alert">Раскрой является предварительным. Крепёж панелей и полный расход ПШ16 не определены; проверить выбранную марку, места стыков и оформление проёмов. ${purchaseChecks()}</div>`}
+function cutsForCsv(cut){
+ const data=[['Панель №','Стена','Ряд','Начало от левого края, м','Конец, м','Отрезок, м','Фигурный вырез','Потеря на рез, мм',
+  'Тип детали','Высота ряда, мм','Вырез от левого и нижнего края детали, мм','Источник','Остаток панели, мм']];
+ cut.bins.forEach((bin,i)=>bin.parts.forEach((q,j)=>data.push([
+  i+1,q.wall,q.row,fmt(q.start/1000,3),fmt(q.end/1000,3),fmt(q.length/1000,3),q.shaped?'Да':'Нет',q.length===cut.stock?0:cut.cutKerf,
+  cutLabel(q,cut),q.height,notchText(q),j?'Из остатка':'Из новой панели',cut.stock-bin.used,
+ ])));
+ const cell=v=>{
+  let s=String(v??'');
+  if(/^[\s]*[=+@-]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;
+  return '"'+s.replace(/"/g,'""')+'"';
+ };
+ return '\uFEFF'+data.map(row=>row.map(cell).join(';')).join('\r\n');
+}
+function downloadCutCsv(){
+ const cut=(lastResult||calculate()).cut;
+ if(cut.status!=='ready'){toast('Сначала исправь ошибки раскроя.');return;}
+ const url=URL.createObjectURL(new Blob([cutsForCsv(cut)],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');
+ a.href=url;
+ a.download='BAZIS-раскрой-панелей.csv';
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+ toast('Раскрой CSV сохранён.');
+}
+function download(){const data=JSON.stringify(state,null,2),blob=new Blob([data],{type:'application/json;charset=utf-8'});const a=document.createElement('a');const url=URL.createObjectURL(blob);const name=(state.project.name||'замер-фасада').replace(/[^\p{L}\p{N}_-]+/gu,'-').slice(0,50);a.href=url;a.download=`${name||'замер-фасада'}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast('Замер сохранён в файл.')}
+let toastTimeout;function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.classList.remove('show'),2800)}
+function example(){
+ const s=newState();
+ s.project.name='Практика №1 · металлосайдинг';
+ ['10,40','8,20','10,40','8,20'].forEach((width,i)=>Object.assign(s.walls[i],{length:width,height:'2,80'}));
+ s.openings=[
+  [0,'Окно','1,50','1,20','0,90','0,90'],
+  [0,'Дверь','1,00','2,10','3,60','0'],
+  [0,'Окно','1,50','1,20','6,00','0,90'],
+  [1,'Окно','1,20','1,20','3,10','0,90'],
+  [2,'Окно','1,50','1,20','1,80','0,90'],
+  [2,'Окно','1,50','1,20','5,50','0,90'],
+  [3,'Окно','1,20','1,20','1,10','0,90'],
+  [3,'Окно','1,20','1,20','4,70','0,90'],
+ ].map(([i,kind,width,height,x,y])=>({id:uid(),wallId:s.walls[i].id,kind,width,height,x,xSide:'left',y,trim:'flat'}));
+ s.corners=s.walls.map(()=>({id:uid(),kind:'Наружный',height:'2,80'}));
+ s.cornersChecked=true;
+ Object.assign(s.material,{name:'Металлосайдинг',panelLength:'6',panelHeight:'0,24',extensionOn:true,extensionCm:'12',bracketsOnAnyHeight:true});
+ return s;
+}
+function handleAction(btn){const action=btn.dataset.action,id=btn.dataset.id;if(action==='add-wall'){if(state.walls.length>=80)return toast('Слишком много стен.');state.walls.push(blankWall('Стена '+(state.walls.length+1)));state.cornersChecked=false;render();return}
+ if(action==='delete-wall'){if(state.walls.length===1)return toast('Нужна хотя бы одна стена.');const w=state.walls.find(x=>x.id===id);const attached=state.openings.filter(o=>o.wallId===id).length;if(attached&&!confirm(`На стене «${w?.name}» есть ${attached} проём(а). Убрать стену вместе с ними?`))return;state.walls=state.walls.filter(w=>w.id!==id);state.openings=state.openings.filter(o=>o.wallId!==id);state.gables.forEach(g=>{if(g.wallId===id)g.wallId=''});delete state.socle.rows[id];delete state.cut.seams[id];state.cornersChecked=false;render();return}
+ if(action==='add-opening'){if(state.openings.length>=300)return toast('Слишком много проёмов.');state.openings.push({id:uid(),kind:btn.dataset.kind==='Дверь'?'Дверь':'Окно',wallId:state.walls[0].id,width:'',height:'',x:'',xSide:'left',y:'',trim:'flat'});render();return}
+ if(action==='delete-opening'){state.openings=state.openings.filter(o=>o.id!==id);render();return}
+ if(action==='toggle-socle'){state.socle.enabled=btn.checked;render();return}
+ if(action==='toggle-extension'){state.material.extensionOn=btn.checked;render();return}
+ if(action==='toggle-prefer-whole'){state.cut.preferWhole=btn.checked;renderSummary();save();return}
+  if(action==='toggle-cross-walls'){state.cut.crossWalls=btn.checked;renderSummary();save();return}
+  if(action==='toggle-spare'){state.material.sparePerRow=btn.checked;render();return}
+ if(action==='toggle-j'){state.material.jTopBottom=btn.checked;render();return}
+ if(action==='toggle-brackets-height'){state.material.bracketsOnAnyHeight=btn.checked;render();return}
+ if(action==='add-gable'){if(state.gables.length>=100)return;state.gables.push({id:uid(),wallId:'',width:'',height:''});render();return}
+ if(action==='delete-gable'){state.gables=state.gables.filter(g=>g.id!==id);render();return}
+ if(action==='add-corner'){if(state.corners.length>=100)return;state.cornersChecked=false;state.corners.push({id:uid(),kind:'Наружный',height:''});render();return}
+ if(action==='four-corners'){if(state.walls.length!==4||state.corners.length)return;const heights=state.walls.map(w=>p(w.height));const h=heights.every(x=>Number.isFinite(x)&&Math.abs(x-heights[0])<1e-8)?state.walls[0].height:'';state.corners=Array.from({length:4},()=>({id:uid(),kind:'Наружный',height:h}));state.cornersChecked=false;render();toast('Добавлены 4 наружных угла. Проверь их высоты.');return}
+ if(action==='toggle-corners-checked'){state.cornersChecked=btn.checked;renderSummary();save();return}
+ if(action==='delete-corner'){state.corners=state.corners.filter(c=>c.id!==id);state.cornersChecked=false;render();return}
+ if(action==='step'){state.material.step=btn.dataset.value;const el=$('[data-model="material"] [data-key="step"]');if(el)el.value=state.material.step;document.querySelectorAll('[data-action="step"]').forEach(x=>x.classList.toggle('active',x.dataset.value===state.material.step));$('[data-action="step-custom"]')?.classList.remove('active');save();renderSummary();return}
+ if(action==='step-custom'){state.material.step='45';const el=$('[data-model="material"] [data-key="step"]');if(el)el.value='45';document.querySelectorAll('[data-action="step"]').forEach(x=>x.classList.remove('active'));$('[data-action="step-custom"]')?.classList.add('active');save();renderSummary();el?.focus();el?.select();return}
+ if(action==='example'){if(!confirm('Загрузить пример? Текущий замер будет заменён.'))return;state=example();render();toast('Открыт пример дома.');return}
+ if(action==='reset'){if(!confirm('Очистить текущий замер? Если нужно сохранить его, сначала нажми «Сохранить замер».'))return;state=newState();render();toast('Поля очищены.');return}
+ if(action==='download'){download();return}
+ if(action==='cut-csv'){downloadCutCsv();return}
+ if(action==='import'){$('#fileImport').click();return}
+ if(action==='mount-mode'||action==='mount-panel'){
+  const cut=lastResult?.cut;
+  if(cut?.status!=='ready')return;
+  if(action==='mount-mode')mountChoice.mode=btn.dataset.mode==='row'?'row':'cut';
+  else{
+   mountChoice.panel=Number(btn.dataset.panel);
+   mountChoice.mode='cut';
+  }
+  renderMountWork(cut,btn.id||'mountSelected');
+  return;
+ }
+ if(action==='show-input-error'){
+  const issue=lastResult?.fieldIssues[Number(btn.dataset.issue)], target=issue?.targets[0];
+  if(!target)return;
+  const field=issueRow(target)?.querySelector(`[data-key="${target.key}"]`);
+  if(!field)return;
+  const position=field.closest('details');
+  if(position)position.open=true;
+  field.scrollIntoView({block:'center'});
+  field.focus({preventScroll:true});
+  return;
+ }
+ if(action==='open-map'||action==='cut-settings'){
+  const map=action==='open-map';
+  const section=$(map?'#mount':'#cutSettings');
+  if(!map)section.open=true;
+  section.scrollIntoView({block:'start'});
+  (map?$('#mountTitle'):section.querySelector('summary'))?.focus({preventScroll:true});
+  return;
+ }
+ if(action==='print'){window.print();return}
+ if(action==='copy'){const txt=summaryText(calculate());const fallback=()=>{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.left='-9999px';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();if(!ok)throw Error('Не удалось скопировать');toast('Расчёт скопирован.')};if(navigator.clipboard?.writeText)navigator.clipboard.writeText(txt).then(()=>toast('Расчёт скопирован.')).catch(()=>{try{fallback()}catch(e){toast('Не удалось скопировать. Попробуй печать.')}});else try{fallback()}catch(e){toast('Не удалось скопировать. Попробуй печать.')}return}
+}
+function fieldUpdate(target){const parent=target.closest('[data-model]');if(!parent)return;const model=parent.dataset.model,key=target.dataset.key,id=parent.dataset.id;const value=target.value;if(!key)return;
+ if(model==='project'){state.project[key]=clean(value,key==='note'?2000:300)}
+ else if(model==='material'){if(key==='method'){state.cut.method=value==='pattern'?'pattern':'h';render();return;}if(['kerfMm','cutMarginMm','reservePct','hStock'].includes(key))state.cut[key]=clean(value,32);else state.material[key]=clean(value);if(key==='cornerStyle'){render();return}if(key==='step'){document.querySelectorAll('[data-action="step"]').forEach(x=>x.classList.toggle('active',x.dataset.value===value));$('[data-action="step-custom"]')?.classList.toggle('active',value!=='40'&&value!=='50')}}
+ else if(model==='cut-seam'){state.cut.seams[id]=clean(value,256)}
+ else if(model==='wall'){const obj=state.walls.find(x=>x.id===id);if(obj)obj[key]=clean(value);if(key==='length'||key==='height'){state.cornersChecked=false;const checkbox=$('[data-action="toggle-corners-checked"]');if(checkbox)checkbox.checked=false}}
+ else if(model==='opening'){
+  const obj=state.openings.find(x=>x.id===id);
+  if(!obj)return;
+  if(key==='xSide'){
+   const oldSide=openingSide(obj), newSide=value==='right'?'right':'left';
+   if(oldSide===newSide)return;
+   if(hasOpeningOffset(obj)){
+    const wall=state.walls.find(w=>w.id===obj.wallId);
+    const next=oppositeOpeningOffset(wall?.length,obj.width,obj.x);
+    if(next===null){target.value=oldSide;toast('Проверь длину стены, ширину проёма и отступ перед сменой угла.');return;}
+    obj.x=next.replace('.',',');
+    const input=parent.querySelector('[data-key="x"]');
+    if(input)input.value=obj.x;
+   }
+   obj.xSide=newSide;
+  }else obj[key]=clean(value);
+ }
+ else if(model==='gable'){const obj=state.gables.find(x=>x.id===id);if(obj)obj[key]=clean(value)}
+ else if(model==='corner'){const obj=state.corners.find(x=>x.id===id);if(obj)obj[key]=clean(value);state.cornersChecked=false;const c=$('[data-action="toggle-corners-checked"]');if(c)c.checked=false}
+ else if(model==='socle'){const obj=state.socle.rows[id]||(state.socle.rows[id]={length:'',height:''});obj[key]=clean(value)}
+ save();renderSummary();
+}
+window.addEventListener('click',e=>{const btn=e.target.closest('[data-action]');if(!btn||btn.tagName==='INPUT')return;if(btn.dataset.action==='mount-panel')e.preventDefault();handleAction(btn)});
+window.addEventListener('change',e=>{if(e.target.matches('[data-action="toggle-socle"],[data-action="toggle-extension"],[data-action="toggle-spare"],[data-action="toggle-cross-walls"],[data-action="toggle-prefer-whole"],[data-action="toggle-j"],[data-action="toggle-brackets-height"],[data-action="toggle-corners-checked"]')){handleAction(e.target);return}if(e.target.matches('select[data-key]')){fieldUpdate(e.target);return}if(e.target.id==='fileImport'){const file=e.target.files?.[0];if(!file)return;if(file.size>1024*1024){toast('Файл слишком большой.');return}file.text().then(raw=>{let s;try{s=sanitize(JSON.parse(raw))}catch(err){toast(err instanceof SyntaxError?'Файл замера повреждён или сохранён не в формате JSON.':err.message||'Не удалось открыть замер.');return}if(!confirm('Заменить текущий замер данными из файла?'))return;state=s;render();toast('Замер открыт.')}).catch(()=>toast('Не удалось прочитать файл.')).finally(()=>{const f=$('#fileImport');if(f)f.value=''});return}});
+window.addEventListener('input',e=>{if(e.target.matches('[data-key]'))fieldUpdate(e.target)});
+window.addEventListener('toggle',e=>{if(e.target.id==='schematics'&&e.target.open){const box=$('#schematicsBody');if(box)box.innerHTML=drawWallSchemas()}},true);
+window.addEventListener('change',e=>{
+ const cut=lastResult?.cut;
+ const {id,value}=e.target;
+ if(cut?.status!=='ready')return;
+ if(id==='mountWall'){
+  const wall=cut.wallCuts[Number(value)];
+  if(!wall)return;
+  mountChoice.wallId=wall.id;
+ }else if(id==='mountRow')mountChoice.row=Number(value);
+ else return;
+ renderMountWork(cut,id);
+});
+window.addEventListener('submit',e=>{
+ if(e.target.id!=='mountJump')return;
+ e.preventDefault();
+ const cut=lastResult?.cut;
+ if(cut?.status!=='ready')return;
+ const n=Number($('#mountPanelNumber').value);
+ if(!Number.isInteger(n)||n<1||n>cut.panelCount)return;
+ mountChoice.panel=n;
+ renderMountWork(cut,'mountSelected');
+});
+window.addEventListener('toggle',e=>{
+ if(e.target.id==='mountTechnical'&&e.target.open&&lastResult?.cut.status==='ready'){
+  const table=$('#mountTechnicalBody');
+  if(table&&!table.innerHTML)table.innerHTML=stockTable(lastResult.cut);
+ }
+},true);
+window.addEventListener('toggle',e=>{
+ if(!e.target.open||!lastResult)return;
+ const id=e.target.id;
+ const body=$('#'+id+'Body');
+ if(!body||body.innerHTML)return;
+ const plan=profileMaps(lastResult).find(q=>q.id===id);
+ if(plan)body.innerHTML=profileCutTable(plan);
+},true);
+window.addEventListener('beforeprint',()=>createPrint(lastResult||calculate()));
+window.__facadeCalc={calculate,calculateCut,sanitize,example,getState:()=>state,breakRun};
+render();
+})();
+</script>
+</body>
+</html>
